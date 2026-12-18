@@ -224,15 +224,19 @@ h3.slot { margin-top: 1.4em; color: var(--destaque); text-transform: uppercase; 
 .btn-prim:hover { filter: brightness(1.08); }
 
 .mb-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
-#mb-lateral { position: sticky; top: 112px; max-height: calc(100vh - 124px); overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; }
+#mb-lateral { align-self: start; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; }
 .lat-bloco { background: var(--fundo2); border: 1px solid var(--borda); border-radius: var(--raio); padding: 12px 14px; }
 .lat-bloco h3 { font-size: .95rem; color: var(--destaque); margin: 0 0 6px; }
 .lat-bloco p { margin: .3em 0; font-size: .9rem; }
 .lat-bloco ul { padding-left: 18px; margin: 0; font-size: .9rem; }
 details.lat-bloco summary { cursor: pointer; list-style: none; }
 details.lat-bloco summary::-webkit-details-marker { display: none; }
-details.lat-bloco summary h3 { display: inline; }
-details.lat-bloco summary::after { content: ' ▾'; color: var(--fraco); }
+details.lat-bloco summary { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+details.lat-bloco summary h3 { margin: 0; }
+details.lat-bloco[open] > summary { margin-bottom: 8px; }
+details.lat-bloco summary::after { content: '▾'; color: var(--fraco); font-size: 1rem; line-height: 1; transition: transform .15s; flex: none; padding: 2px 4px; border-radius: 4px; }
+details.lat-bloco summary:hover::after { color: var(--texto); background: var(--fundo3); }
+details.lat-bloco:not([open]) > summary::after { transform: rotate(-90deg); }
 .combo { border-top: 1px solid var(--borda); padding: 10px 0 4px; }
 .combo:first-of-type { border-top: 0; }
 .combo.ativo { box-shadow: inset 3px 0 0 var(--destaque); padding-left: 10px; }

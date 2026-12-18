@@ -559,14 +559,22 @@
   }
 
   /* ---------- Lateral do passo 2: atributos ---------- */
+  /* Blocos minimizados ficam lembrados (sobrevivem ao redesenho e à recarga da página) */
+  const FECHADOS = new Set((() => { try { return JSON.parse(localStorage.getItem('ror2-lat-fechados') || '[]'); } catch (e) { return []; } })());
+  const aberto = k => FECHADOS.has(k) ? '' : 'open';
+  document.addEventListener('toggle', e => {
+    const d = e.target; if (!d.matches || !d.matches('#mb-lateral details[data-bloco]')) return;
+    const k = d.dataset.bloco; if (d.open) FECHADOS.delete(k); else FECHADOS.add(k);
+    try { localStorage.setItem('ror2-lat-fechados', JSON.stringify([...FECHADOS])); } catch (er) { /* sem armazenamento */ }
+  }, true);
   function desenharLateralItens() {
     const info = B.sobreviventes[st.s.name] || { builds: [], poucoUsado: [] };
     $('#mb-lateral').innerHTML = `
-      <div id="mb-dlcs"></div>
+      <details class="lat-bloco lat-stats" data-bloco="atributos" ${aberto('atributos')}><summary><h3>Atributos no nível <span id="lat-nv"></span> <small id="lat-ab"></small></h3></summary><div id="mb-atributos"></div></details>
       <div id="mb-conflitos"></div>
       <div id="mb-sinergias"></div>
-      <div class="lat-bloco lat-stats"><h3>Atributos no nível <span id="lat-nv"></span> <small id="lat-ab"></small></h3><div id="mb-atributos"></div></div>
-      ${info.builds.length ? `<details class="lat-bloco" open><summary><h3>Builds recomendadas</h3></summary>${blocoBuilds(info)}</details>` : ''}
+      <div id="mb-dlcs"></div>
+      ${info.builds.length ? `<details class="lat-bloco" data-bloco="builds" ${aberto('builds')}><summary><h3>Builds recomendadas</h3></summary>${blocoBuilds(info)}</details>` : ''}
       ${blocoQuebradas()}
       ${blocoPoucoLateral(info)}
       ${st.s.livre ? `<div class="lat-bloco"><h3>Build livre</h3><p>Monte só com itens, sem personagem. Os atributos usam a base do Comando (vida 110, dano 12, 7 m/s) para comparar. Para ver numa build real, <a href="#/montar">escolha um sobrevivente</a>.</p></div>` : `<details class="lat-bloco"><summary><h3>Habilidades escolhidas</h3></summary>`}${linhas(st.s).map(l => { const k = st.s.skills.find(x => x.key === st.hab[l.id]); return k ? `<div class="hab-mini">${U.img(k.img, '', 'mini')}<span><small>${U.esc(l.nome)}</small><br>${U.esc(k.pt.name)}</span></div>` : ''; }).join('')}${st.s.livre ? '' : '</details>'}`;
@@ -578,16 +586,16 @@
   function desenharAtributos() {
     const alvo = $('#mb-atributos'); if (!alvo) return;
     const precisa = [...new Set([st.s.dlc].concat(Object.keys(st.inv).map(i => ITEM[i].dlc), st.equip ? [EQUIP[st.equip].dlc] : []).filter(Boolean))];
-    $('#mb-dlcs').innerHTML = precisa.length ? `<div class="lat-bloco dlc-lat"><h3>📦 Esta build precisa de DLC</h3><p>${precisa.map(d => U.dlcBadge(d) + ' ' + U.esc(T.dlc[d].pt)).join('<br>')}</p><p class="meta">Sem essas expansões (compradas na Steam), parte dos itens ou o personagem não aparecem.</p></div>` : '';
+    $('#mb-dlcs').innerHTML = precisa.length ? `<details class="lat-bloco dlc-lat" data-bloco="dlc" ${aberto('dlc')}><summary><h3>📦 Esta build precisa de DLC</h3></summary><p>${precisa.map(d => U.dlcBadge(d) + ' ' + U.esc(T.dlc[d].pt)).join('<br>')}</p><p class="meta">Sem essas expansões (compradas na Steam), parte dos itens ou o personagem não aparecem.</p></details>` : '';
     const sn = sinergiasNaBuild(), sug = sugestoes();
     const nomeS = i => U.esc((ITEM[i] || EQUIP[i]).pt.name);
-    $('#mb-sinergias').innerHTML = (sn.length || sug.length) ? `<details class="lat-bloco sin-lat" open><summary><h3>✅ Combos na sua build${sn.length ? ` (${sn.length})` : ''}</h3></summary>
+    $('#mb-sinergias').innerHTML = (sn.length || sug.length) ? `<details class="lat-bloco sin-lat" data-bloco="sinergias" ${aberto('sinergias')}><summary><h3>✅ Combos na sua build${sn.length ? ` (${sn.length})` : ''}</h3></summary>
       ${sn.length ? `<ul>${sn.map(c => `<li><span class="sin-foco">${U.esc(c.r.foco)}</span> <b>${c.A.map(nomeS).join(', ')}</b> + <b>${c.B.map(nomeS).join(', ')}</b></li>`).join('')}</ul>` : '<p class="meta">Nenhum combo ainda.</p>'}
       ${sug.length ? `<h4>Itens que completariam combos</h4><div class="mini-itens sug">${sug.map(id => `<button class="mini-item" data-sugerir="${U.esc(id)}" data-tip="i:${U.esc(id)}" style="--c:${U.rar(ITEM[id].rarity).cor}" aria-label="Adicionar ${U.esc(ITEM[id].pt.name)}">${U.img(ITEM[id].img, ITEM[id].pt.name, 'mini')}</button>`).join('')}</div><p class="meta">Clique para adicionar.</p>` : ''}
     </details>` : '';
     const cf = conflitosNaBuild(), nomeX = i => U.esc((ITEM[i] || EQUIP[i]).pt.name);
-    $('#mb-conflitos').innerHTML = cf.length ? `<div class="lat-bloco alerta"><h3>⚠ Itens que não combinam na sua build</h3>
-      <ul>${cf.map(c => `<li><b>${c.A.map(nomeX).join(', ')}</b> × <b>${c.B.map(nomeX).join(', ')}</b><br><span class="meta">${U.esc(c.r.motivo)}</span></li>`).join('')}</ul></div>` : '';
+    $('#mb-conflitos').innerHTML = cf.length ? `<details class="lat-bloco alerta" data-bloco="conflitos" ${aberto('conflitos')}><summary><h3>⚠ Itens que não combinam na sua build</h3></summary>
+      <ul>${cf.map(c => `<li><b>${c.A.map(nomeX).join(', ')}</b> × <b>${c.B.map(nomeX).join(', ')}</b><br><span class="meta">${U.esc(c.r.motivo)}</span></li>`).join('')}</ul></details>` : '';
     $('#lat-nv').textContent = st.nivel;
     $('#lat-ab').textContent = N('Infusion') ? `· ${st.abates.toLocaleString('pt-BR')} abates` : '';
     const c = calcular(), R = c.R;
