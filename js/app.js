@@ -58,7 +58,7 @@
 
   /* ---------- Navegação ---------- */
   const ABAS = [
-    ['montar', 'Montar Build'], ['sobreviventes', 'Sobreviventes'], ['itens', 'Itens'], ['equipamentos', 'Equipamentos'],
+    ['montar', 'Montar Build'], ['quebradas', '🔥 Builds Quebradas'], ['sobreviventes', 'Sobreviventes'], ['itens', 'Itens'], ['equipamentos', 'Equipamentos'],
     ['artefatos', 'Artefatos'], ['skins', 'Skins'], ['guia', 'Guia']
   ];
   function nav(ativa) {
@@ -77,7 +77,7 @@
     if (aba === 'montar') return window.Montador.render(app, id, query);
     if (aba === 'sobreviventes' && id) return telaSobrevivente(id);
     ({ sobreviventes: telaSobreviventes, itens: () => telaItens('itens', id), equipamentos: () => telaItens('equipamentos', id),
-       artefatos: telaArtefatos, skins: telaSkins, guia: telaGuia, busca: () => telaBusca(id) }[aba] || telaSobreviventes)();
+       artefatos: telaArtefatos, skins: telaSkins, quebradas: telaQuebradas, guia: telaGuia, busca: () => telaBusca(id) }[aba] || telaSobreviventes)();
   }
 
   /* ---------- Sobreviventes ---------- */
@@ -244,6 +244,31 @@
     $('#painel .fechar').focus();
   }
   function fecharPainel() { const p = $('#painel'); p.classList.remove('aberto'); p.setAttribute('aria-hidden', 'true'); }
+
+  /* ---------- Builds quebradas ---------- */
+  function telaQuebradas() {
+    const Q = window.QUEBRADAS || [];
+    const IT = Object.fromEntries(D.items.map(x => [x.id, x])), EQ = Object.fromEntries(D.equipment.map(x => [x.id, x]));
+    const mini = (x, n) => x ? `<span class="mini-item" title="${esc(x.pt.name)}${n > 1 ? ' ×' + n : ''}" style="--c:${rar(x.rarity).cor}">${img(x.img, x.pt.name, 'mini')}${n > 1 ? `<b>${n}</b>` : ''}</span>` : '';
+    const card = q => {
+      const s = q.para ? D.survivors.find(x => x.name === q.para) : null;
+      const dlcs = [...new Set(q.itens.map(([i]) => (IT[i] || {}).dlc).concat([(EQ[q.equip] || {}).dlc, s && s.dlc]).filter(Boolean))];
+      return `<article class="quebrada">
+        <header>${s ? img(s.img, s.pt.name, 'retrato mini-ret') : '<div class="retrato mini-ret livre-ic">✦</div>'}
+          <div><h3>${esc(q.nome)}</h3><p class="meta">${s ? 'Para ' + esc(s.pt.name) : 'Qualquer personagem'} · ${esc(q.foco)} ${dlcs.map(dlcBadge).join(' ')}</p></div></header>
+        <p>${esc(q.resumo)}</p>
+        <div class="mini-itens">${q.itens.map(([i, n]) => mini(IT[i], n)).join('')}${q.equip ? `<span class="sep">+</span>${mini(EQ[q.equip])}` : ''}</div>
+        <details><summary>Como montar</summary><ol>${q.como.map(c => `<li>${esc(c)}</li>`).join('')}</ol>${q.nota ? `<p class="meta">💡 ${esc(q.nota)}</p>` : ''}</details>
+        <a class="btn-prim" href="${esc(window.Montador.linkPara(q))}">Abrir no montador →</a>
+      </article>`;
+    };
+    app.innerHTML = `
+      <section class="intro"><h1>🔥 Builds Quebradas</h1><p>As combinações que a comunidade considera fortes demais. Abra qualquer uma no montador para ver os atributos e mexer nos itens. Quer montar do zero sem personagem? Use a <a href="#/montar/livre">Build livre</a>.</p></section>
+      <h2>Funcionam com qualquer personagem</h2>
+      <div class="lista-quebradas">${Q.filter(q => !q.para).map(card).join('')}</div>
+      <h2>Próprias de um personagem</h2>
+      <div class="lista-quebradas">${Q.filter(q => q.para).map(card).join('')}</div>`;
+  }
 
   /* ---------- Artefatos ---------- */
   function telaArtefatos() {

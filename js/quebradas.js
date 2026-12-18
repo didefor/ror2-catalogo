@@ -1,0 +1,88 @@
+/* Builds "quebradas": combinações famosas por serem fortes demais.
+   para: null = funciona com qualquer personagem; ou o nome original do sobrevivente.
+   Fontes: wiki, guias e fóruns (Steam, gameplay.tips, gamersdecide, thegamer, rogueranker), dez/2026. */
+window.QUEBRADAS = [
+  {
+    id: 'boneca', nome: 'Boneca Amaldiçoada', para: null, foco: 'Abates infinitos',
+    resumo: 'O equipamento "Me Perdoe, Por Favor" é uma boneca que ativa TODOS os seus efeitos de "ao abater" a cada 1 segundo, por 8 segundos, sem precisar matar ninguém. Com o Gesto dos Afogados ela é lançada sozinha sem parar, e cada item de abate vira dano em área constante.',
+    como: ['Pegue o equipamento Me Perdoe, Por Favor.', 'Junte Gesto dos Afogados (ativa sozinho) e Células de Combustível / Catalisador para a boneca quase nunca parar.', 'Empilhe itens de abate: Adaga Cerimonial, Gasolina, Fogo-Fátuo, Relíquia Gélida, Broche de Topázio (barreira) e Infusão (vida).', 'Brainstalks e outros itens que exigem abater elite NÃO ativam com a boneca.'],
+    itens: [['AutoCastEquipment', 2], ['EquipmentMagazine', 3], ['Talisman', 2], ['Dagger', 3], ['IgniteOnKill', 4], ['ExplodeOnDeath', 3], ['Icicle', 1], ['BarrierOnKill', 4], ['Infusion', 2], ['Tooth', 3]],
+    equip: 'DeathProjectile',
+    nota: 'Em fases avançadas as adagas se multiplicam tanto que podem travar PCs mais fracos.'
+  },
+  {
+    id: 'misseis', nome: 'Chuva de Mísseis', para: null, foco: 'Equipamento sem recarga',
+    resumo: 'O Lança-Mísseis Descartável dispara 12 mísseis. Com o I.C.B.M. de Bolso cada míssil vira 3 (36 por uso) e com Gesto dos Afogados + Células de Combustível ele dispara sozinho o tempo todo. Você praticamente não precisa atirar.',
+    como: ['Pegue o Lança-Mísseis Descartável.', 'Um I.C.B.M. de Bolso já triplica os mísseis; cópias extras só aumentam o dano.', 'Empilhe Gesto dos Afogados e Células de Combustível para a recarga ficar mínima.', 'Catalisador Vinculado à Alma reduz ainda mais a recarga a cada abate.'],
+    itens: [['MoreMissile', 2], ['AutoCastEquipment', 3], ['EquipmentMagazine', 5], ['Talisman', 2], ['Missile', 3], ['EnergizedOnEquipmentUse', 2]],
+    equip: 'CommandMissile',
+    nota: 'Gesto + equipamento certo é considerado um dos combos mais fortes do jogo.'
+  },
+  {
+    id: 'camarao', nome: 'Camarão + Transcendência', para: null, foco: 'Mísseis em todo golpe',
+    resumo: 'O Camarão de Plasma dispara um míssil a cada acerto enquanto você tem escudo. A Transcendência transforma toda sua vida em escudo, então a condição fica sempre ativa. Com o I.C.B.M. cada míssil vira 3.',
+    como: ['Pegue Transcendência para ter escudo o tempo todo.', 'Camarão de Plasma: um míssil por acerto (o dano cresce por cópia).', 'I.C.B.M. de Bolso triplica os mísseis.', 'Velocidade de ataque = mais mísseis. Itens de escudo ajudam a sobreviver.'],
+    itens: [['ShieldOnly', 1], ['MissileVoid', 4], ['MoreMissile', 1], ['Syringe', 6], ['PersonalShield', 4], ['AttackSpeedOnCrit', 1], ['CritGlasses', 3]],
+    equip: 'CritOnUse',
+    nota: 'Lembre: Camarão corrompe todos os Mísseis AtG e curas quase não funcionam com Transcendência.'
+  },
+  {
+    id: 'capacitor', nome: 'Raio Real Automático', para: null, foco: 'Raios de 3000%',
+    resumo: 'O Capacitor Real derruba um raio de 3000% de dano que atordoa. Com Gesto dos Afogados e Células de Combustível ele cai sozinho a cada poucos segundos, matando elites e chefes sem você mirar.',
+    como: ['Pegue o Capacitor Real.', 'Gesto dos Afogados faz ele disparar sozinho.', 'Células de Combustível e Catalisador para a recarga ficar mínima.', 'Corneta de Guerra dá velocidade de ataque a cada uso.'],
+    itens: [['AutoCastEquipment', 3], ['EquipmentMagazine', 4], ['Talisman', 2], ['EnergizedOnEquipmentUse', 3]],
+    equip: 'Lightning',
+    nota: 'Guias consideram o Capacitor o melhor par do Gesto dos Afogados.'
+  },
+  {
+    id: 'tonico', nome: 'Tônico Eterno', para: null, foco: 'Todos os atributos',
+    resumo: 'O Tônico de Espinélio dá um bônus enorme em todos os atributos, mas pode deixar uma aflição quando acaba. Com recarga baixa o bastante (Gesto + Células), o efeito fica ativo o tempo todo.',
+    como: ['Pegue o Tônico de Espinélio.', 'Gesto dos Afogados + Células de Combustível até a recarga ficar menor que a duração (20s).', 'Sem recarga suficiente, cada vez que o efeito acaba existe chance de Aflição do Tônico.'],
+    itens: [['AutoCastEquipment', 2], ['EquipmentMagazine', 5], ['Talisman', 2], ['Syringe', 3], ['Hoof', 2]],
+    equip: 'Tonic',
+    nota: 'Arriscada no começo: se o efeito cair, as aflições se acumulam.'
+  },
+  {
+    id: 'sangue', nome: 'Rio de Sangue', para: null, foco: 'Sangramento e explosões',
+    resumo: 'Muita chance de crítico + Adagas Triplas + Estilhaça-Baço: todo crítico sangra, todo inimigo sangrando explode ao morrer e a explosão leva os vizinhos. Jogadores relatam "maximizar" o sangramento com ~10 Óculos, Estilhaça-Baço e ~10 Adagas.',
+    como: ['Óculos do Fabricante de Lentes até perto de 100% de crítico.', 'Adagas Triplas até 100% de sangramento.', 'Estilhaça-Baço (amarelo do Senhor dos Imps) faz os sangrando explodirem.', 'Velocidade de ataque e Marca da Morte multiplicam o efeito.'],
+    itens: [['CritGlasses', 10], ['BleedOnHit', 10], ['BleedOnHitAndExplode', 1], ['Syringe', 4], ['DeathMark', 1], ['HealOnCrit', 2]],
+    equip: 'CritOnUse',
+    nota: 'Funciona com qualquer um, melhor com quem ataca rápido.'
+  },
+  {
+    id: 'vidro', nome: 'Canhão de Vidro', para: null, foco: 'Dano absurdo, vida mínima',
+    resumo: 'Cada Vidro Moldado dobra seu dano base e corta a vida pela metade: 2 cópias = 4x o dano, 3 = 8x. Mata tudo num golpe, mas qualquer erro mata você. Só para quem joga com muito cuidado.',
+    como: ['Empilhe Vidro Moldado (2 a 4).', 'Pé de Cabra, Cristal de Foco, Carregador Reserva e Óculos aumentam ainda mais o golpe.', 'Itens de defesa que não dependem de vida (Tempos Difíceis, Opala) ajudam.'],
+    itens: [['LunarDagger', 3], ['Crowbar', 4], ['NearbyDamageBonus', 3], ['SecondarySkillMagazine', 3], ['CritGlasses', 4], ['Bear', 4], ['OutOfCombatArmor', 2]],
+    equip: 'CritOnUse',
+    nota: 'Combina com personagens de golpes fortes (Bandido, Atiradora de Trilho, Carregadora).'
+  },
+  {
+    id: 'fungo', nome: 'Fortaleza de Fungos', para: 'Engineer', foco: 'Imortal no Teletransportador',
+    resumo: 'As torres do Engenheiro herdam todos os seus itens e ficam paradas, então o Fungo Agitado cura sem parar. Com várias cópias, você e as torres ficam praticamente imortais no Teletransportador.',
+    como: ['Duas Torres Gauss TR12 paradas no Teletransportador.', 'Empilhe Fungo Agitado: a área de cura cresce e cura mais.', 'Adicione itens de procs (Adaga Tripla, Míssil, Ukulele): as torres disparam todos.', 'Relíquia Gélida e Arame Farpado completam a "fortaleza".'],
+    itens: [['Mushroom', 10], ['BleedOnHit', 4], ['Missile', 2], ['ChainLightning', 2], ['Syringe', 4], ['Icicle', 1], ['Thorns', 2]],
+    equip: 'Fruit',
+    hab: { Primary: 'Bouncing Grenades', Secondary: 'Spider Mines', Utility: 'Bubble Shield', Special: 'TR12 Gauss Auto-Turret' },
+    nota: 'O item favorito do Engenheiro: tem jogador que faz a partida inteira só com Fungos.'
+  },
+  {
+    id: 'cacadora-crit', nome: 'Caçadora Crítica', para: 'Huntress', foco: 'Crítico + procs',
+    resumo: 'A Saraivada dispara 6 flechas em vez de 3 quando é crítico. Com muito crítico e velocidade de ataque, cada flecha ativa itens de proc e de cura por crítico. Uma das builds mais simples e fortes da Caçadora.',
+    como: ['Óculos primeiro, depois Seringa e Instintos Predatórios.', 'Foice do Ceifeiro dá cura a cada crítico.', 'Estilhaça-Baço + Adagas transformam críticos em explosões.', 'Égide e Suporte de Rejuvenescimento aumentam a sobrevivência.'],
+    itens: [['CritGlasses', 9], ['Syringe', 5], ['AttackSpeedOnCrit', 2], ['HealOnCrit', 3], ['BleedOnHitAndExplode', 1], ['BleedOnHit', 3], ['SecondarySkillMagazine', 3], ['IncreaseHealing', 1], ['BarrierOnOverHeal', 1]],
+    equip: 'CritOnUse',
+    hab: { Primary: 'Flurry', Secondary: 'Laser Glaive', Utility: 'Phase Blink', Special: 'Ballista' },
+    nota: 'Vidro de cristal: ela tem pouca vida, então foque em não apanhar.'
+  },
+  {
+    id: 'mult-polylute', nome: 'Pregadeira Elétrica', para: 'MUL-T', foco: 'Raios em cadeia',
+    resumo: 'A Pregadeira dispara muito rápido, e o Polialaúde acerta o mesmo inimigo várias vezes com raios a cada proc. Com muitas cópias, um segundo de pregadeira derruba um chefe do Teletransportador sozinho.',
+    como: ['Pregadeira Automática + Modo Potência (as duas armas juntas).', 'Empilhe Polialaúde (corrompe os Ukuleles).', 'Velocidade de ataque e Trevo aumentam os procs.'],
+    itens: [['ChainLightningVoid', 10], ['Syringe', 6], ['Clover', 2], ['AttackSpeedOnCrit', 1], ['CritGlasses', 3], ['Crowbar', 3]],
+    equip: 'GoldGat',
+    hab: { Primary: 'Auto-Nailgun', Secondary: 'Blast Canister', Utility: 'Transport Mode', Special: 'Power Mode' },
+    nota: 'Relato de jogadores no fórum da Steam: 10 Polialaúdes + pregadeira "derretem" chefes.'
+  }
+];

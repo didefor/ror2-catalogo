@@ -6,4 +6,5 @@ builds.js — recomendações da comunidade por sobrevivente (resumo, combos, bu
 combinacoes.js — regras de itens que não combinam (aparecem no tooltip, no detalhe do item e como alerta na build).
 sinergias.js — regras de itens que combinam bem (tooltip, detalhe do item, combos da build e sugestões).
 desafios.js — desafios traduzidos (como liberar personagens, habilidades, itens, artefatos).
+quebradas.js — builds quebradas (aba própria + lateral do montador).
 textos.js — textos fixos em PT-BR: raridades, DLCs, atributos, glossário.

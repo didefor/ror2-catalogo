@@ -437,3 +437,23 @@ td.sobe::first-letter { color: #7fe07f; } td.desce::first-letter { color: var(--
 .dlc-lat h3 { color: #ffd27f; }
 #mb-dlc { min-width: 220px; flex: 0 1 260px; background: var(--fundo2); border: 1px solid var(--borda); color: var(--texto); border-radius: 8px; padding: 9px 12px; font: inherit; font-size: 16px; }
 .filtros .linha input { flex: 1; }
+
+/* Build livre e builds quebradas */
+.livre-ic { display: grid; place-items: center; font-size: 2rem; color: var(--destaque); background: radial-gradient(circle, #2b2512, var(--fundo3)); }
+.mb-atalhos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-bottom: 8px; }
+.mb-atalhos .card-surv { flex-direction: row; text-align: left; }
+.destaque-livre { border-color: #6b5a2f; }
+.destaque-quebrada { border-color: #8a3b2a; background: linear-gradient(135deg, #2a1712, var(--fundo2)); }
+.lista-quebradas { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+.quebrada { background: var(--fundo2); border: 1px solid var(--borda); border-top: 3px solid #e7543a; border-radius: var(--raio); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.quebrada header { display: flex; gap: 10px; align-items: center; }
+.quebrada h3 { margin: 0; }
+.quebrada .meta { margin: 2px 0 0; }
+.quebrada p { margin: 0; font-size: .92rem; }
+.mini-ret { width: 48px !important; height: 48px !important; font-size: 1.4rem; }
+.quebrada details summary { cursor: pointer; color: var(--destaque); font-weight: 600; }
+.quebrada ol { padding-left: 18px; margin: 6px 0; font-size: .88rem; }
+.quebrada .btn-prim { align-self: flex-start; text-decoration: none; margin-top: auto; }
+.quebrada .sep { align-self: center; color: var(--fraco); margin: 0 2px; }
+.quebradas-lat { border-color: #8a3b2a; }
+.quebradas-lat summary h3 { color: #ff8a65; }

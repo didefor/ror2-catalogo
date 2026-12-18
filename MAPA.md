@@ -12,6 +12,7 @@ Abra `index.html` no navegador (funciona sem servidor, até por duplo clique).
 - `js/combinacoes.js` — itens que não combinam entre si (Vazio, sorte, Transcendência, Gesto, ombreiras etc.) e avisos de itens. Edite aqui para adicionar regras.
 - `js/sinergias.js` — itens que combinam bem (procs + vel. de ataque, crítico, Anéis, cura, mísseis etc.). Aparece como ✅ no tooltip, ✚ na lista e "Combos na sua build" com sugestões.
 - `js/desafios.js` — como liberar personagens, habilidades, itens e artefatos (desafios traduzidos da Wiki).
+- `js/quebradas.js` — builds quebradas (combinações famosas por serem fortes demais), gerais ou de um personagem. Aba "🔥 Builds Quebradas" e bloco na lateral do montador.
 - `js/textos.js` — textos fixos em PT-BR: raridades, DLCs, nomes de atributos, glossário e palavras-chave.
 - `data/catalogo.js` — todos os dados do jogo já traduzidos (`window.RORDATA`). Gerado por script; não editar à mão.
 - `img/` — ícones baixados da wiki: `item/`, `eq/` (equipamentos), `art/` (artefatos), `surv/` (retratos), `skill/` (habilidades), `skin/` (ícones de skin), `skinr/` (imagens das skins).
@@ -28,6 +29,7 @@ Inclui jogo base e DLCs: Survivors of the Void (SotV), Seekers of the Storm (Sot
 `[d]` dano · `[h]` cura · `[u]` utilidade · `[s]` acúmulo · `[hp]` desvantagem · `[v]` Vazio · `[k]` palavra-chave — fecha com `[/]`.
 
 ## Montar Build
+Também há a **Build livre** (#/montar/livre): só itens, sem personagem, com atributos base do Comando.
 Fluxo: escolher sobrevivente → 1. Habilidades (lateral com como jogar, combinações populares e builds) → 2. Itens (inventário com +/−, atributos calculados por nível, chances ao acertar com sorte, tooltip ao passar o mouse).
 A build fica no endereço da página (#/montar/...), então o link copiado abre a build igual. Builds salvas ficam no navegador.
 

@@ -11,6 +11,10 @@
   const EQ_ESCOLHIVEIS = D.equipment.filter(x => !/Consumed|QuestVolatileBattery/.test(x.id));
 
   let U; // helpers da app (definidos em app.js)
+  /* "Sobrevivente" genérico da build livre: atributos base do Comando, sem habilidades */
+  const LIVRE = { name: 'Livre', livre: true, pt: { name: 'Build livre' }, img: null, dlc: null,
+    hp: 110, hpl: 33, dmg: 12, dmgl: 2.4, regen: 1, regenl: 0.2, speed: 7, armor: 0, skills: [], skins: [] };
+  const acharSurv = slug => slug === 'livre' ? LIVRE : D.survivors.find(x => U.slug(x.name) === slug);
   let st = null; // estado atual: { s, slug, hab:{linha:key}, inv:{id:n}, equip, nivel, passo }
 
   /* ---------- Estado <-> URL ---------- */
@@ -185,6 +189,11 @@
     app.innerHTML = `
       <section class="intro"><h1>Montar Build</h1><p>Escolha um sobrevivente. Depois você escolhe as habilidades, vê o que a comunidade costuma jogar e monta os itens vendo os atributos mudarem.</p></section>
       ${salvas.length ? `<h2>Minhas builds salvas</h2><div class="res" id="mb-salvas">${salvas.map((b, i) => `<span class="salva"><a href="${U.esc(b.url)}">${U.esc(b.nome)} <small>(${U.esc(b.surv)})</small></a><button data-del="${i}" title="Apagar" aria-label="Apagar build ${U.esc(b.nome)}">×</button></span>`).join('')}</div><h2>Novo</h2>` : ''}
+      <div class="mb-atalhos">
+        <a class="card-surv destaque-livre" href="#/montar/livre"><div class="retrato livre-ic">✦</div><div><strong>Build livre</strong><span class="en">Só itens, sem escolher personagem</span></div></a>
+        <a class="card-surv destaque-quebrada" href="#/quebradas"><div class="retrato livre-ic">🔥</div><div><strong>Builds quebradas</strong><span class="en">As combinações mais fortes do jogo</span></div></a>
+      </div>
+      <h2>Escolha o sobrevivente</h2>
       <div class="grade-surv">${D.survivors.map(s => {
         const b = B.sobreviventes[s.name] || {};
         return `<a class="card-surv" href="#/montar/${U.slug(s.name)}">
@@ -202,16 +211,17 @@
   function render(app, slug, query) {
     U = window.UI;
     if (!slug) return telaEscolha(app);
-    const s = D.survivors.find(x => U.slug(x.name) === slug);
+    const s = acharSurv(slug);
     if (!s) return telaEscolha(app);
     if (!query) { try { const u = localStorage.getItem('ror2-ultima-' + slug); if (u) query = u.split('?')[1]; } catch (e) { /* */ } }
     st = deURL(s, slug, query);
-    const info = B.sobreviventes[s.name] || { resumo: '', combos: [], builds: [], dicas: [], poucoUsado: [] };
+    if (s.livre) st.passo = 2;
+    const info = B.sobreviventes[s.name] || { resumo: '', combos: [], builds: [], dicas: [], poucoUsado: [], papel: s.livre ? 'Sem personagem: só itens (atributos base do Comando)' : '' };
     app.innerHTML = `
       <div class="mb-topo">
         <a class="voltar" href="#/montar">← Trocar sobrevivente</a>
         <div class="mb-cab">
-          ${U.img(s.img, s.pt.name, 'retrato')}
+          ${s.livre ? '<div class="retrato livre-ic" aria-hidden="true">✦</div>' : U.img(s.img, s.pt.name, 'retrato')}
           <div class="mb-nome">
             <h1>${U.esc(s.pt.name)} ${U.dlcBadge(s.dlc)}</h1>
             <p class="meta">${U.esc(info.papel || '')}${info.dificuldade ? ` · Dificuldade: ${U.esc(info.dificuldade)}` : ''}${s.dlc ? ` · <span class="aviso-dlc-mini">📦 precisa da DLC ${U.esc(T.dlc[s.dlc].pt)}</span>` : ''}</p>
@@ -222,8 +232,8 @@
           </div>
         </div>
         <div class="passos" role="tablist">
-          <button role="tab" data-passo="1">1. Habilidades</button>
-          <button role="tab" data-passo="2">2. Itens <span id="mb-qtd"></span></button>
+          ${s.livre ? '' : '<button role="tab" data-passo="1">1. Habilidades</button>'}
+          <button role="tab" data-passo="2">${s.livre ? 'Itens' : '2. Itens'} <span id="mb-qtd"></span></button>
           <span class="acoes">
             <button id="mb-copiar" title="Copia um link com a build inteira">Copiar link</button>
             <button id="mb-salvar">Salvar</button>
@@ -317,6 +327,7 @@
             <p>${U.esc(c.por)}</p>
           </div>`).join('')}</div>` : ''}
       ${info.builds.length ? `<div class="lat-bloco"><h3>Builds de itens recomendadas</h3>${blocoBuilds(info)}</div>` : ''}
+      ${blocoQuebradas()}
       ${info.dicas.length ? `<div class="lat-bloco"><h3>Dicas</h3><ul>${info.dicas.map(d => `<li>${U.esc(d)}</li>`).join('')}</ul></div>` : ''}
       ${blocoPoucoLateral(info)}
       <p class="meta fonte">Baseado em guias e discussões da comunidade (dez/2026). Não é regra: teste!</p>`;
@@ -328,6 +339,36 @@
     return `<details class="lat-bloco pouco-lat"><summary><h3>👎 Raramente usados com ${U.esc(st.s.pt.name)}</h3></summary>
       ${l.map(r => `<div class="pouco-reg"><div class="mini-itens">${r.itens.map(id => miniItem(id)).join('')}</div><p>${U.esc(r.motivo)}</p></div>`).join('')}</details>`;
   }
+  const quebradasDo = s => (window.QUEBRADAS || []).filter(q => !q.para || q.para === s.name).sort((a, b) => (b.para ? 1 : 0) - (a.para ? 1 : 0));
+  function blocoQuebradas() {
+    const l = quebradasDo(st.s); if (!l.length) return '';
+    return `<details class="lat-bloco quebradas-lat" ${st.s.livre ? 'open' : ''}><summary><h3>🔥 Builds quebradas${st.s.livre ? '' : ' que servem'}</h3></summary>
+      ${l.map(q => `<div class="combo">
+        <div class="combo-cab"><strong>${U.esc(q.nome)}</strong><button data-quebrada="${q.id}">Usar</button></div>
+        <p class="meta">${q.para ? '⭐ Própria para ' + U.esc(st.s.pt.name) + ' · ' : ''}${U.esc(q.foco)}</p>
+        <div class="mini-itens">${q.itens.map(([id, n]) => miniItem(id, n)).join('')}${q.equip ? miniItem(q.equip, 0, true) : ''}</div>
+      </div>`).join('')}
+      <p class="meta"><a href="#/quebradas">Ver todas com explicação →</a></p></details>`;
+  }
+  function aplicarQuebrada(id) {
+    const q = (window.QUEBRADAS || []).find(x => x.id === id); if (!q) return;
+    if ((Object.keys(st.inv).length || st.equip) && !confirmarTroca()) return;
+    st.inv = {}; q.itens.forEach(([i, n]) => { st.inv[i] = n; }); st.equip = q.equip || '';
+    if (q.hab && q.para === st.s.name) Object.assign(st.hab, q.hab);
+    irPasso(2);
+  }
+  /* Link direto para o montador com uma build pronta (usado pela aba Builds Quebradas) */
+  function linkPara(q) {
+    const s = q.para ? D.survivors.find(x => x.name === q.para) : LIVRE;
+    const slug = q.para ? U.slug(q.para) : 'livre';
+    const qs = new URLSearchParams();
+    if (q.para) { const hab = Object.assign(padraoHab(s), q.hab || {}); qs.set('h', linhas(s).map(l => Math.max(0, l.opcoes.findIndex(o => o.key === hab[l.id]))).join('')); }
+    qs.set('i', q.itens.map(([id, n]) => n > 1 ? `${id}*${n}` : id).join('.'));
+    if (q.equip) qs.set('e', q.equip);
+    qs.set('p', '2');
+    return `#/montar/${slug}?${qs.toString()}`;
+  }
+
   function marcarCombos() {
     const info = B.sobreviventes[st.s.name]; if (!info) return;
     $$('#mb-lateral .combo[data-combo]').forEach(el => {
@@ -358,6 +399,8 @@
         if (st.passo === 1) desenharHabilidades(); marcarCombos();
         return;
       }
+      const qb = e.target.closest('[data-quebrada]');
+      if (qb) { aplicarQuebrada(qb.dataset.quebrada); return; }
       const sg = e.target.closest('[data-sugerir]');
       if (sg) { mudar(sg.dataset.sugerir, +1); return; }
       const b = e.target.closest('[data-build]');
@@ -492,8 +535,9 @@
       <div id="mb-sinergias"></div>
       <div class="lat-bloco lat-stats"><h3>Atributos no nível <span id="lat-nv"></span> <small id="lat-ab"></small></h3><div id="mb-atributos"></div></div>
       ${info.builds.length ? `<details class="lat-bloco" open><summary><h3>Builds recomendadas</h3></summary>${blocoBuilds(info)}</details>` : ''}
+      ${blocoQuebradas()}
       ${blocoPoucoLateral(info)}
-      <details class="lat-bloco"><summary><h3>Habilidades escolhidas</h3></summary>${linhas(st.s).map(l => { const k = st.s.skills.find(x => x.key === st.hab[l.id]); return k ? `<div class="hab-mini">${U.img(k.img, '', 'mini')}<span><small>${U.esc(l.nome)}</small><br>${U.esc(k.pt.name)}</span></div>` : ''; }).join('')}</details>`;
+      ${st.s.livre ? `<div class="lat-bloco"><h3>Build livre</h3><p>Monte só com itens, sem personagem. Os atributos usam a base do Comando (vida 110, dano 12, 7 m/s) para comparar. Para ver numa build real, <a href="#/montar">escolha um sobrevivente</a>.</p></div>` : `<details class="lat-bloco"><summary><h3>Habilidades escolhidas</h3></summary>`}${linhas(st.s).map(l => { const k = st.s.skills.find(x => x.key === st.hab[l.id]); return k ? `<div class="hab-mini">${U.img(k.img, '', 'mini')}<span><small>${U.esc(l.nome)}</small><br>${U.esc(k.pt.name)}</span></div>` : ''; }).join('')}${st.s.livre ? '' : '</details>'}`;
     ligarLateral();
     desenharAtributos();
     $('#mb-lateral').scrollTop = 0;
@@ -666,5 +710,5 @@
   function esconderTip() { if (tipEl) tipEl.classList.remove('on'); }
   function limparAviso() { const t = document.getElementById('mb-aviso'); if (t) t.classList.remove('on'); }
 
-  window.Montador = { render, esconderTip: () => { esconderTip(); limparAviso(); } };
+  window.Montador = { linkPara: q => { U = U || window.UI; return linkPara(q); }, render, esconderTip: () => { esconderTip(); limparAviso(); } };
 })();
