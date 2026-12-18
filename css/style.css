@@ -482,3 +482,22 @@ td.sobe::first-letter { color: #7fe07f; } td.desce::first-letter { color: var(--
 .pb-btns button { background: var(--destaque); color: #111; border: 0; border-radius: 6px; padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; min-width: 36px; }
 .pb-btns button[data-p-menos] { background: var(--fundo2); color: var(--texto); border: 1px solid var(--borda); }
 .painel-build .pouco { margin: 8px 0 0; }
+
+/* "Sua build" fixa no topo ao rolar os itens */
+#mb-sentinela { height: 1px; }
+.sua-build { position: sticky; top: var(--topo-h, 104px); z-index: 6; background: var(--fundo); margin: 0 -8px; padding: 0 8px; }
+.sua-build.grudada { border-bottom: 1px solid var(--borda); box-shadow: 0 10px 18px -10px rgba(0,0,0,.8); padding-bottom: 8px; max-height: 42vh; overflow-y: auto; overscroll-behavior: contain; }
+.sua-build.grudada .inv-cab h2 { margin-top: .5em; font-size: 1rem; }
+.sua-build.grudada .equip-slot { margin: 2px 0 6px; }
+.sua-build.grudada .equip-slot .icone { width: 30px; height: 30px; }
+.sua-build.grudada .inventario { gap: 5px; min-height: 0; }
+.sua-build.grudada .inv-item { padding: 3px 3px 2px; }
+.sua-build.grudada .inv-item .icone { width: 34px; height: 34px; }
+.sua-build.grudada .inv-ctl button { width: 18px; height: 16px; font-size: .75rem; }
+.sua-build.grudada .info-btn { width: 15px; height: 15px; top: 14px; left: 1px; font-size: .6rem; }
+.sua-build.grudada .inv-item.pouco-usado::before, .sua-build.grudada .inv-item.conflito::after { font-size: .6rem; }
+@media (max-width: 600px) { .sua-build.grudada { max-height: 34vh; } }
+.inv-cab h2 { flex: 1; min-width: 0; }
+.inv-cab h2 small { white-space: nowrap; font-size: .8rem; }
+.inv-cab .acoes { flex: none; }
+@media (max-width: 900px) { .inv-cab .acoes { width: auto; margin-left: auto; padding-bottom: 0; } }

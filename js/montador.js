@@ -421,12 +421,15 @@
   function desenharItens() {
     const rars = [...new Set(ESCOLHIVEIS.map(x => x.rarity))].sort((a, b) => U.rar(a).ordem - U.rar(b).ordem);
     $('#mb-principal').innerHTML = `
-      <div class="inv-cab">
-        <h2>Sua build</h2>
-        <span class="acoes"><button id="mb-limpar">Limpar itens</button></span>
-      </div>
-      <div class="equip-slot" id="mb-equip"></div>
-      <div id="mb-inv" class="inventario"></div>
+      <div id="mb-sentinela" aria-hidden="true"></div>
+      <section class="sua-build" id="mb-sua" aria-label="Sua build">
+        <div class="inv-cab">
+          <h2>Sua build <small id="mb-sua-qtd"></small></h2>
+          <span class="acoes"><button id="mb-limpar">Limpar itens</button></span>
+        </div>
+        <div class="equip-slot" id="mb-equip"></div>
+        <div id="mb-inv" class="inventario"></div>
+      </section>
       <p class="meta dica-uso">Toque/clique num item para adicionar. No inventário: <b>+</b>/<b>−</b> ou clique com o botão direito para tirar uma cópia. Passe o mouse (ou segure o dedo) para ver o que o item faz.</p>
       <h2>Adicionar itens</h2>
       <div class="filtros">
@@ -445,6 +448,7 @@
       </div>
       <div id="mb-grade" class="mb-grupos"></div>`;
     desenharInventario(); desenharGrade();
+    fixarSuaBuild();
     $('#mb-limpar').addEventListener('click', () => { if (!Object.keys(st.inv).length && !st.equip) return; st.inv = {}; st.equip = ''; mudou(); });
     $('#mb-q').addEventListener('input', e => { filtro.q = e.target.value; desenharGrade(); });
     $('#mb-dlc').addEventListener('change', e => { filtro.dlc = e.target.value; desenharGrade(); });
@@ -498,6 +502,18 @@
     if (U.painelAberto()) abrirInfo(infoAtual);
   });
 
+  /* "Sua build" gruda no topo enquanto a pessoa rola a lista de itens (fica compacta) */
+  let obsSua;
+  function fixarSuaBuild() {
+    const topo = document.querySelector('.topo');
+    const alt = () => document.documentElement.style.setProperty('--topo-h', (topo ? topo.offsetHeight : 0) + 'px');
+    alt(); window.removeEventListener('resize', alt); window.addEventListener('resize', alt);
+    const sen = $('#mb-sentinela'), sua = $('#mb-sua'); if (!sen || !sua) return;
+    if (obsSua) window.removeEventListener('scroll', obsSua);
+    obsSua = () => { if (!sen.isConnected) return; sua.classList.toggle('grudada', sen.getBoundingClientRect().top < (topo ? topo.offsetHeight : 0)); };
+    window.addEventListener('scroll', obsSua, { passive: true }); obsSua();
+  }
+
   function mudar(id, d) {
     if (d > 0 && !st.inv[id]) {
       const regs = window.conflitosDe ? window.conflitosDe(id) : [];
@@ -526,6 +542,8 @@
   function mudou() { salvarURL(); atualizarQtd(); desenharInventario(); desenharGrade(); desenharAtributos(); esconderTip(); }
 
   function desenharInventario() {
+    const tot = Object.values(st.inv).reduce((a, b) => a + b, 0), q = $('#mb-sua-qtd');
+    if (q) q.textContent = tot ? `· ${tot} item(ns)${st.equip ? ' + equip.' : ''}` : '';
     const ids = Object.keys(st.inv).sort((a, b) => U.rar(ITEM[a].rarity).ordem - U.rar(ITEM[b].rarity).ordem || ITEM[a].pt.name.localeCompare(ITEM[b].pt.name, 'pt'));
     const e = EQUIP[st.equip];
     $('#mb-equip').innerHTML = e
