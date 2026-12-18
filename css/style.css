@@ -501,3 +501,25 @@ td.sobe::first-letter { color: #7fe07f; } td.desce::first-letter { color: var(--
 .inv-cab h2 small { white-space: nowrap; font-size: .8rem; }
 .inv-cab .acoes { flex: none; }
 @media (max-width: 900px) { .inv-cab .acoes { width: auto; margin-left: auto; padding-bottom: 0; } }
+
+/* Totens e locais */
+.leg-risco { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.leg-risco button { font: inherit; font-size: .88rem; padding: 6px 12px; border-radius: 999px; cursor: pointer; background: var(--fundo2); color: var(--texto); border: 1px solid var(--borda); }
+.leg-risco button.on { outline: 2px solid var(--destaque); }
+.leg-risco .risco-perigo { border-color: #c0392b; } .leg-risco .risco-atencao { border-color: #d4a017; } .leg-risco .risco-ok { border-color: #2e8b57; }
+.atalhos-tot a { padding: 4px 10px; font-size: .85rem; text-decoration: none; border: 1px solid var(--borda); border-radius: 999px; white-space: nowrap; }
+.grade-tot { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.tot { display: flex; gap: 12px; background: var(--fundo2); border: 1px solid var(--borda); border-left: 4px solid var(--c, var(--borda)); border-radius: var(--raio); padding: 10px; }
+.tot.risco-perigo { --c: #e74c3c; } .tot.risco-atencao { --c: #e0b020; } .tot.risco-ok { --c: #3cb371; }
+.tot.destaque { outline: 2px solid var(--destaque); }
+.tot-img { flex: none; width: 104px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tot-img img { width: 104px; height: 104px; object-fit: cover; border-radius: 8px; background: #000; }
+.tot-risco { font-size: .72rem; font-weight: 700; text-align: center; color: var(--c); line-height: 1.2; }
+.tot-txt { min-width: 0; }
+.tot-txt h3 { margin: 0; font-size: 1rem; }
+.tot-txt .en { margin: 0 0 6px; font-size: .78rem; color: var(--fraco); }
+.tot-txt p { margin: 4px 0; font-size: .88rem; }
+.tot-custo { color: var(--destaque); }
+.tot-cuidado { background: rgba(231,76,60,.12); border-left: 2px solid #e74c3c; padding: 4px 8px; border-radius: 4px; }
+.tot.risco-atencao .tot-cuidado { background: rgba(224,176,32,.12); border-color: #e0b020; }
+@media (max-width: 600px) { .grade-tot { grid-template-columns: 1fr; } .tot-img, .tot-img img { width: 84px; } .tot-img img { height: 84px; } }

@@ -12,6 +12,7 @@ Abra `index.html` no navegador (funciona sem servidor, até por duplo clique).
 - `js/combinacoes.js` — itens que não combinam entre si (Vazio, sorte, Transcendência, Gesto, ombreiras etc.) e avisos de itens. Edite aqui para adicionar regras.
 - `js/sinergias.js` — itens que combinam bem (procs + vel. de ataque, crítico, Anéis, cura, mísseis etc.). Aparece como ✅ no tooltip, ✚ na lista e "Combos na sua build" com sugestões.
 - `js/desafios.js` — como liberar personagens, habilidades, itens e artefatos (desafios traduzidos da Wiki).
+- `data/interativos.js` — totens/santuários, baús, portais etc. com o que cada um faz e o risco (aba "🗿 Totens e Locais").
 - `js/quebradas.js` — builds quebradas (combinações famosas por serem fortes demais), gerais ou de um personagem. Aba "🔥 Builds Quebradas" e bloco na lateral do montador.
 - `js/textos.js` — textos fixos em PT-BR: raridades, DLCs, nomes de atributos, glossário e palavras-chave.
 - `data/catalogo.js` — todos os dados do jogo já traduzidos (`window.RORDATA`). Gerado por script; não editar à mão.

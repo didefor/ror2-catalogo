@@ -59,7 +59,7 @@
   /* ---------- Navegação ---------- */
   const ABAS = [
     ['montar', 'Montar Build'], ['quebradas', '🔥 Builds Quebradas'], ['sobreviventes', 'Sobreviventes'], ['itens', 'Itens'], ['equipamentos', 'Equipamentos'],
-    ['artefatos', 'Artefatos'], ['skins', 'Skins'], ['guia', 'Guia']
+    ['artefatos', 'Artefatos'], ['totens', '🗿 Totens e Locais'], ['skins', 'Skins'], ['guia', 'Guia']
   ];
   function nav(ativa) {
     $('#abas').innerHTML = ABAS.map(([id, n]) => `<a href="#/${id}" class="${ativa === id ? 'ativa' : ''}">${n}</a>`).join('');
@@ -77,7 +77,7 @@
     if (aba === 'montar') return window.Montador.render(app, id, query);
     if (aba === 'sobreviventes' && id) return telaSobrevivente(id);
     ({ sobreviventes: telaSobreviventes, itens: () => telaItens('itens', id), equipamentos: () => telaItens('equipamentos', id),
-       artefatos: telaArtefatos, skins: telaSkins, quebradas: telaQuebradas, guia: telaGuia, busca: () => telaBusca(id) }[aba] || telaSobreviventes)();
+       artefatos: telaArtefatos, skins: telaSkins, quebradas: telaQuebradas, totens: () => telaTotens(id), guia: telaGuia, busca: () => telaBusca(id) }[aba] || telaSobreviventes)();
   }
 
   /* ---------- Sobreviventes ---------- */
@@ -290,6 +290,58 @@
           </div>
           ${Array.isArray(a.code) ? `<div class="codigo" title="Código do artefato">${a.code.map(l => [...l].map(c => `<i class="${simb[c] || 'vazio'}"></i>`).join('')).join('')}</div>` : ''}
         </article>`).join('')}</div>`;
+  }
+
+  /* ---------- Totens e locais (interativos) ---------- */
+  const RISCO = {
+    perigo: { ic: '⛔', pt: 'Muda a partida', info: 'Chama monstros/chefe, mexe nos seus itens, sai da fase ou encerra a partida.' },
+    atencao: { ic: '⚠️', pt: 'Atenção', info: 'Cobra vida, moeda ou itens, ou tem um efeito colateral.' },
+    ok: { ic: '✅', pt: 'Seguro', info: 'Pode usar sem medo.' }
+  };
+  const filtroTot = { q: '', risco: '', dlc: '' };
+  function telaTotens(alvo) {
+    const I = window.INTERATIVOS; if (!I) return;
+    if (alvo) { filtroTot.q = ''; filtroTot.risco = ''; filtroTot.dlc = ''; }
+    const cats = I.categorias;
+    app.innerHTML = `
+      <section class="intro"><h1>🗿 Totens e Locais</h1><p>Tudo que dá para ativar no mapa: santuários (totens), baús, portais, impressoras, drones e as coisas que só existem em certos mapas. Antes de apertar o botão de interagir, confira aqui o que acontece.</p>
+        <div class="leg-risco">${Object.entries(RISCO).map(([k, r]) => `<button data-risco="${k}" class="risco-${k}" title="${esc(r.info)}">${r.ic} ${r.pt}</button>`).join('')}<button data-risco="" class="todos">Todos</button></div>
+      </section>
+      <div class="filtros tot-filtros"><div class="linha">
+        <input type="search" id="tot-q" placeholder="Buscar (ex.: montanha, sangue, portal azul)…" value="${esc(filtroTot.q)}">
+        <select id="tot-dlc" aria-label="DLC"><option value="">Jogo base + todas as DLCs</option><option value="base" ${filtroTot.dlc === 'base' ? 'selected' : ''}>Só jogo base</option>${Object.entries(T.dlc).map(([k, d]) => `<option value="${k}" ${filtroTot.dlc === k ? 'selected' : ''}>Só ${esc(d.pt)}</option>`).join('')}</select>
+      </div></div>
+      <nav class="atalhos-surv atalhos-tot">${cats.map(c => `<a href="#tot-${c.id}" data-pular="${c.id}">${esc(c.pt)}</a>`).join('')}</nav>
+      <div id="tot-lista"></div>`;
+    const desenhar = () => {
+      const q = semAcento(filtroTot.q.toLowerCase());
+      const L = I.lista.filter(x => (!filtroTot.risco || x.risco === filtroTot.risco)
+        && (!filtroTot.dlc || (filtroTot.dlc === 'base' ? !x.dlc : x.dlc === filtroTot.dlc))
+        && (!q || semAcento([x.pt, x.en, x.faz, x.onde, x.cuidado].join(' ').toLowerCase()).includes(q)));
+      document.querySelectorAll('.leg-risco button').forEach(b => b.classList.toggle('on', b.dataset.risco === filtroTot.risco));
+      $('#tot-lista').innerHTML = cats.map(c => {
+        const g = L.filter(x => x.cat === c.id); if (!g.length) return '';
+        return `<section class="tot-cat" id="tot-${c.id}"><h2>${esc(c.pt)} <small>· ${g.length}</small></h2>${c.info ? `<p class="meta">${esc(c.info)}</p>` : ''}
+          <div class="grade-tot">${g.map(x => `
+            <article class="tot risco-${x.risco}" id="totem-${x.id}">
+              <div class="tot-img">${img(x.img, x.pt)}<span class="tot-risco" title="${esc(RISCO[x.risco].info)}">${RISCO[x.risco].ic} ${RISCO[x.risco].pt}</span></div>
+              <div class="tot-txt">
+                <h3>${esc(x.pt)} ${dlcBadge(x.dlc)}</h3>
+                <p class="en">${esc(x.en)}</p>
+                <p class="tot-custo"><b>Custo:</b> ${esc(x.custo)}</p>
+                <p>${esc(x.faz)}</p>
+                ${x.cuidado ? `<p class="tot-cuidado">⚠ ${esc(x.cuidado)}</p>` : ''}
+                <p class="meta">📍 ${esc(x.onde)}</p>
+              </div>
+            </article>`).join('')}</div></section>`;
+      }).join('') || '<p class="vazio">Nada encontrado com esses filtros.</p>';
+    };
+    desenhar();
+    $('#tot-q').addEventListener('input', e => { filtroTot.q = e.target.value; desenhar(); });
+    $('#tot-dlc').addEventListener('change', e => { filtroTot.dlc = e.target.value; desenhar(); });
+    $('.leg-risco').addEventListener('click', e => { const b = e.target.closest('[data-risco]'); if (!b) return; filtroTot.risco = filtroTot.risco === b.dataset.risco ? '' : b.dataset.risco; desenhar(); });
+    $('.atalhos-tot').addEventListener('click', e => { const a = e.target.closest('[data-pular]'); if (!a) return; e.preventDefault(); const el = document.getElementById('tot-' + a.dataset.pular); if (el) el.scrollIntoView({ behavior: 'smooth' }); });
+    if (alvo) { const el = document.getElementById('totem-' + alvo); if (el) { el.classList.add('destaque'); setTimeout(() => el.scrollIntoView({ block: 'center' }), 50); } }
   }
 
   /* ---------- Skins ---------- */
