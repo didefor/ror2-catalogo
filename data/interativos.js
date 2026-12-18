@@ -246,8 +246,8 @@ window.INTERATIVOS = {
 "cat": "santuarios",
 "risco": "atencao",
 "custo": "50% da vida (sobe a cada uso)",
-"faz": "Tira parte da sua vida e dá ouro (metade da vida tirada). Pode usar até 3 vezes.",
-"cuidado": "Usar com pouca vida ou perto de inimigos pode te matar. Escudo também conta como vida.",
+"faz": "Troca vida por ouro: tira parte da sua vida e dá ouro igual à metade da vida tirada (ex.: 100 de vida = 50 de ouro). Pode usar até 3 vezes (50%, 75% e 93% da vida). Serve para conseguir ouro rápido no começo da partida, para abrir baús e comprar drones.",
+"cuidado": "Normalmente não mata (só funciona se você tiver vida suficiente), mas te deixa quase sem vida: use longe de inimigos. Com Vidro Moldado o 3º uso pode matar. Escudo conta como vida. Vale menos com o passar da partida, porque os preços sobem mais rápido que a sua vida.",
 "onde": "Quase todas as fases.",
 "dlc": null,
 "img": "img/interativo/shrine-of-blood.webp"
