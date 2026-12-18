@@ -29,6 +29,7 @@ Inclui jogo base e DLCs: Survivors of the Void (SotV), Seekers of the Storm (Sot
 `[d]` dano · `[h]` cura · `[u]` utilidade · `[s]` acúmulo · `[hp]` desvantagem · `[v]` Vazio · `[k]` palavra-chave — fecha com `[/]`.
 
 ## Montar Build
+Cada item do montador tem um botão **i**: abre o painel lateral com todos os detalhes (e botões para adicionar/tirar) sem sair da montagem.
 Também há a **Build livre** (#/montar/livre): só itens, sem personagem, com atributos base do Comando.
 Fluxo: escolher sobrevivente → 1. Habilidades (lateral com como jogar, combinações populares e builds) → 2. Itens (inventário com +/−, atributos calculados por nível, chances ao acertar com sorte, tooltip ao passar o mouse).
 A build fica no endereço da página (#/montar/...), então o link copiado abre a build igual. Builds salvas ficam no navegador.

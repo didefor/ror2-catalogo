@@ -205,10 +205,14 @@
     return r ? `<a href="#/${r[0]}/${esc(r[1].id)}" class="link-item" style="--c:${rar(r[1].rarity).cor}">${esc(r[1].pt.name)}</a>` : esc(nome);
   };
 
-  function abrirItem(tipo, id, semHistorico) {
+  /* opc.montador: painel aberto de dentro do montador (não mexe na URL nem bloqueia a tela) */
+  let painelMontador = null;
+  function abrirItem(tipo, id, semHistorico, opc) {
     const x = (tipo === 'itens' ? D.items : D.equipment).find(i => i.id === id);
     if (!x) return;
-    if (!semHistorico) history.replaceState(null, '', `#/${tipo}/${id}`);
+    painelMontador = opc && opc.montador ? opc : null;
+    $('#painel').classList.toggle('solto', !!painelMontador);
+    if (!semHistorico && !painelMontador) history.replaceState(null, '', `#/${tipo}/${id}`);
     const r = rar(x.rarity);
     const stats = (x.stats || []).filter(s => s.stat);
     $('#painel-conteudo').innerHTML = `
@@ -239,6 +243,7 @@
       ${window.blocoConflitosItem ? window.blocoConflitosItem(x.id) : ''}
       ${window.blocoSinergiasItem ? window.blocoSinergiasItem(x.id) : ''}
       ${estado.mostrarEN ? `<div class="original"><h4>Texto original (EN)</h4>${x.quote ? `<p>${rico(x.quote)}</p>` : ''}<p>${rico(x.desc)}</p></div>` : ''}`;
+    if (painelMontador && painelMontador.topo) $('#painel-conteudo').insertAdjacentHTML('afterbegin', painelMontador.topo(tipo, x));
     $('#painel').classList.add('aberto');
     $('#painel').setAttribute('aria-hidden', 'false');
     $('#painel .fechar').focus();
@@ -363,15 +368,16 @@
   const chk = $('#mostrar-en');
   chk.checked = estado.mostrarEN;
   chk.addEventListener('change', () => { estado.mostrarEN = chk.checked; salvarPref('mostrarEN', chk.checked); rota(); });
-  $('#painel .fechar').addEventListener('click', () => { fecharPainel(); const [a] = location.hash.replace(/^#\/?/, '').split('/'); history.replaceState(null, '', '#/' + a); });
+  $('#painel .fechar').addEventListener('click', () => { fecharPainel(); if (painelMontador) { painelMontador = null; return; } const [a] = location.hash.replace(/^#\/?/, '').split('/'); history.replaceState(null, '', '#/' + a); });
   $('#painel').addEventListener('click', e => { if (e.target.id === 'painel') $('#painel .fechar').click(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#painel').classList.contains('aberto')) $('#painel .fechar').click(); });
   $('#painel-conteudo').addEventListener('click', e => {
     const a = e.target.closest('a.link-item'); if (!a) return;
     e.preventDefault(); const [, t, id] = a.getAttribute('href').split('/');
+    if (painelMontador) { abrirItem(t, id, true, painelMontador); return; }
     if (location.hash.split('/')[1] === t) abrirItem(t, id); else location.hash = a.getAttribute('href');
   });
-  window.UI = { esc, slug, semAcento, semTags, rico, rar, nomeRar, agrupado, dlcBadge, avisoDLC, img };
+  window.UI = { abrirItem, fecharPainel: () => $('#painel .fechar').click(), painelAberto: () => $('#painel').classList.contains('aberto'), esc, slug, semAcento, semTags, rico, rar, nomeRar, agrupado, dlcBadge, avisoDLC, img };
   let ultimaRota = '';
   window.addEventListener('hashchange', () => {
     /* o montador atualiza a URL sozinho; só redesenha quando muda a tela */

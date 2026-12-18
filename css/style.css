@@ -457,3 +457,24 @@ td.sobe::first-letter { color: #7fe07f; } td.desce::first-letter { color: var(--
 .quebrada .sep { align-self: center; color: var(--fraco); margin: 0 2px; }
 .quebradas-lat { border-color: #8a3b2a; }
 .quebradas-lat summary h3 { color: #ff8a65; }
+
+/* Botão "i" (detalhes do item) no montador */
+.info-btn {
+  position: absolute; top: 22px; left: 3px; z-index: 1; width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; font: italic 700 .72rem/1 Georgia, serif; color: var(--texto);
+  background: #26303d; border: 1px solid #4a5a70; cursor: pointer; opacity: .75; transition: opacity .15s, background .15s;
+}
+.tile-mini:hover .info-btn, .inv-item:hover .info-btn, .info-btn:focus-visible { opacity: 1; }
+.info-btn:hover { background: var(--destaque); color: #111; border-color: var(--destaque); opacity: 1; }
+.equip-slot .info-btn, #mb-equip .info-btn { position: static; flex: none; }
+@media (hover: none) { .info-btn { opacity: 1; width: 24px; height: 24px; top: 20px; left: 2px; } }
+
+/* Painel aberto pelo montador: não escurece nem trava a tela, dá pra seguir montando */
+#painel.solto { background: transparent; pointer-events: none; }
+#painel.solto .painel-caixa { pointer-events: auto; box-shadow: -12px 0 30px rgba(0,0,0,.5); }
+.painel-build { background: var(--fundo3); border: 1px solid var(--borda); border-radius: 8px; padding: 10px 12px; margin: 0 0 14px; }
+.pb-linha { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pb-btns { display: flex; gap: 6px; }
+.pb-btns button { background: var(--destaque); color: #111; border: 0; border-radius: 6px; padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; min-width: 36px; }
+.pb-btns button[data-p-menos] { background: var(--fundo2); color: var(--texto); border: 1px solid var(--borda); }
+.painel-build .pouco { margin: 8px 0 0; }

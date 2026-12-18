@@ -452,6 +452,8 @@
     $('#mb-abas').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; filtro.aba = b.dataset.aba; $$('#mb-abas button').forEach(x => x.classList.toggle('on', x === b)); $('#mb-rar').hidden = filtro.aba === 'equip'; desenharGrade(); });
     const pr = $('#mb-principal');
     pr.onclick = e => {
+      const inf = e.target.closest('[data-info]');
+      if (inf) { e.stopPropagation(); abrirInfo(inf.dataset.info); return; }
       const add = e.target.closest('[data-add]'); const mais = e.target.closest('[data-mais]'); const menos = e.target.closest('[data-menos]');
       const eq = e.target.closest('[data-eq]'); const tiraEq = e.target.closest('[data-tira-eq]');
       if (add) mudar(add.dataset.add, +1);
@@ -460,12 +462,42 @@
       else if (eq) { st.equip = st.equip === eq.dataset.eq ? '' : eq.dataset.eq; mudou(); }
       else if (tiraEq) { st.equip = ''; mudou(); }
     };
+    pr.onkeydown = e => {
+      const inf = e.target.closest('[data-info]');
+      if (inf && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); abrirInfo(inf.dataset.info); }
+    };
     pr.oncontextmenu = e => {
       const t = e.target.closest('[data-add],[data-mais]'); if (!t) return;
       e.preventDefault(); mudar(t.dataset.add || t.dataset.mais, -1);
     };
     ligarTooltips(pr);
   }
+  /* Painel lateral com tudo sobre o item, sem sair da montagem */
+  function topoPainel(tipo, x) {
+    const eq = tipo !== 'itens', n = eq ? (st.equip === x.id ? 1 : 0) : (st.inv[x.id] || 0);
+    const pu = !eq && poucoUsado(x.id);
+    return `<div class="painel-build">
+      <div class="pb-linha"><span>${n ? (eq ? '✔ Equipamento atual da build' : `Na sua build: <b>×${n}</b>`) : 'Fora da sua build'}</span>
+        <span class="pb-btns">${eq
+          ? `<button data-p-eq="${U.esc(x.id)}">${n ? 'Tirar' : 'Usar este equipamento'}</button>`
+          : `${n ? `<button data-p-menos="${U.esc(x.id)}" aria-label="Tirar uma cópia">−</button>` : ''}<button data-p-mais="${U.esc(x.id)}">${n ? '+' : 'Adicionar à build'}</button>`}</span></div>
+      ${pu ? `<p class="pouco">👎 Raramente usado com ${U.esc(st.s.pt.name)}: ${U.esc(pu.motivo)}</p>` : ''}
+    </div>`;
+  }
+  let infoAtual = '';
+  function abrirInfo(ref) {
+    infoAtual = ref; esconderTip();
+    const [t, id] = ref.split(':');
+    U.abrirItem(t === 'e' ? 'equipamentos' : 'itens', id, true, { montador: true, topo: topoPainel });
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('#painel [data-p-mais],#painel [data-p-menos],#painel [data-p-eq]'); if (!b || !st) return;
+    if (b.dataset.pMais) mudar(b.dataset.pMais, +1);
+    else if (b.dataset.pMenos) mudar(b.dataset.pMenos, -1);
+    else { st.equip = st.equip === b.dataset.pEq ? '' : b.dataset.pEq; mudou(); }
+    if (U.painelAberto()) abrirInfo(infoAtual);
+  });
+
   function mudar(id, d) {
     if (d > 0 && !st.inv[id]) {
       const regs = window.conflitosDe ? window.conflitosDe(id) : [];
@@ -497,13 +529,13 @@
     const ids = Object.keys(st.inv).sort((a, b) => U.rar(ITEM[a].rarity).ordem - U.rar(ITEM[b].rarity).ordem || ITEM[a].pt.name.localeCompare(ITEM[b].pt.name, 'pt'));
     const e = EQUIP[st.equip];
     $('#mb-equip').innerHTML = e
-      ? `<span class="meta">Equipamento:</span> <span class="inv-item" data-tip="e:${U.esc(e.id)}" style="--c:${U.rar(e.rarity).cor}">${U.img(e.img, e.pt.name, 'icone')}<span>${U.esc(e.pt.name)}</span><button data-tira-eq aria-label="Tirar equipamento">×</button></span>`
+      ? `<span class="meta">Equipamento:</span> <span class="inv-item" data-tip="e:${U.esc(e.id)}" style="--c:${U.rar(e.rarity).cor}">${U.img(e.img, e.pt.name, 'icone')}<span>${U.esc(e.pt.name)}</span><span class="info-btn" role="button" tabindex="0" data-info="e:${U.esc(e.id)}" aria-label="Ver detalhes de ${U.esc(e.pt.name)}" title="Ver detalhes">i</span><button data-tira-eq aria-label="Tirar equipamento">×</button></span>`
       : '<span class="meta">Equipamento: nenhum (escolha na aba "Equipamentos" abaixo)</span>';
     $('#mb-inv').innerHTML = ids.length ? ids.map(id => {
       const x = ITEM[id];
       return `<div class="inv-item ${temConflito(id) ? 'conflito' : ''} ${poucoUsado(id) ? 'pouco-usado' : ''}" data-tip="i:${U.esc(id)}" style="--c:${U.rar(x.rarity).cor}">
         ${U.img(x.img, x.pt.name, 'icone')}
-        <span class="inv-n">×${st.inv[id]}</span>
+        <span class="inv-n">×${st.inv[id]}</span><span class="info-btn" role="button" tabindex="0" data-info="i:${U.esc(id)}" aria-label="Ver detalhes de ${U.esc(x.pt.name)}" title="Ver detalhes">i</span>
         <div class="inv-ctl"><button data-menos="${U.esc(id)}" aria-label="Tirar uma cópia de ${U.esc(x.pt.name)}">−</button><button data-mais="${U.esc(id)}" aria-label="Adicionar uma cópia de ${U.esc(x.pt.name)}">+</button></div>
       </div>`; }).join('') : '<p class="vazio">Nenhum item ainda. Escolha uma build recomendada ao lado ou adicione itens abaixo.</p>';
   }
@@ -517,11 +549,11 @@
     if (filtro.aba === 'equip') {
       html = U.agrupado(EQ_ESCOLHIVEIS.filter(casa).sort(ordena), x => `
         <button class="tile-mini ${st.equip === x.id ? 'tem' : ''} ${st.equip !== x.id && temConflito(x.id) ? 'conflito' : ''}" data-eq="${U.esc(x.id)}" data-tip="e:${U.esc(x.id)}" style="--c:${U.rar(x.rarity).cor}" aria-label="${U.esc(x.pt.name)}">
-          ${U.img(x.img, '', 'icone')}<span>${U.esc(x.pt.name)}</span>${x.dlc ? `<i class="dlc-ponto" style="--c:${T.dlc[x.dlc].cor}" title="DLC ${U.esc(T.dlc[x.dlc].pt)}">${T.dlc[x.dlc].sigla}</i>` : ''}</button>`);
+          ${U.img(x.img, '', 'icone')}<span>${U.esc(x.pt.name)}</span>${x.dlc ? `<i class="dlc-ponto" style="--c:${T.dlc[x.dlc].cor}" title="DLC ${U.esc(T.dlc[x.dlc].pt)}">${T.dlc[x.dlc].sigla}</i>` : ''}<span class="info-btn" role="button" tabindex="0" data-info="e:${U.esc(x.id)}" aria-label="Ver detalhes de ${U.esc(x.pt.name)}" title="Ver detalhes">i</span></button>`);
     } else {
       html = U.agrupado(ESCOLHIVEIS.filter(x => (!filtro.r || x.rarity === filtro.r) && casa(x)).sort(ordena), x => `
         <button class="tile-mini ${st.inv[x.id] ? 'tem' : ''} ${!st.inv[x.id] && temConflito(x.id) ? 'conflito' : ''} ${poucoUsado(x.id) ? 'pouco-usado' : ''} ${!st.inv[x.id] && temSinergia(x.id) && !temConflito(x.id) ? 'sinergia' : ''}" data-add="${U.esc(x.id)}" data-tip="i:${U.esc(x.id)}" style="--c:${U.rar(x.rarity).cor}" aria-label="Adicionar ${U.esc(x.pt.name)}">
-          ${U.img(x.img, '', 'icone')}<span>${U.esc(x.pt.name)}</span>${st.inv[x.id] ? `<b class="inv-n">×${st.inv[x.id]}</b>` : ''}${x.dlc ? `<i class="dlc-ponto" style="--c:${T.dlc[x.dlc].cor}" title="DLC ${U.esc(T.dlc[x.dlc].pt)}">${T.dlc[x.dlc].sigla}</i>` : ''}</button>`);
+          ${U.img(x.img, '', 'icone')}<span>${U.esc(x.pt.name)}</span>${st.inv[x.id] ? `<b class="inv-n">×${st.inv[x.id]}</b>` : ''}${x.dlc ? `<i class="dlc-ponto" style="--c:${T.dlc[x.dlc].cor}" title="DLC ${U.esc(T.dlc[x.dlc].pt)}">${T.dlc[x.dlc].sigla}</i>` : ''}<span class="info-btn" role="button" tabindex="0" data-info="i:${U.esc(x.id)}" aria-label="Ver detalhes de ${U.esc(x.pt.name)}" title="Ver detalhes">i</span></button>`);
     }
     $('#mb-grade').innerHTML = html || '<p class="vazio">Nada encontrado.</p>';
   }
