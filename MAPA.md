@@ -37,3 +37,5 @@ A build fica no endereço da página (#/montar/...), então o link copiado abre 
 
 ## Próximos passos (ideias)
 Artefatos na build, comparação entre duas builds, exportar imagem da build.
+
+- `fonts/` — fontes do site hospedadas localmente (Chakra Petch e Barlow).

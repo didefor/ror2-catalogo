@@ -194,7 +194,7 @@ h3.slot { margin-top: 1.4em; color: var(--destaque); text-transform: uppercase; 
   .grade-skins { grid-template-columns: repeat(2, 1fr); }
   .painel-caixa { top: 8vh; border-left: 0; border-top: 1px solid var(--borda); border-radius: 14px 14px 0 0; transform: translateY(30px); }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::after { transition-property: opacity, color, background-color, border-color !important; } }
 .so-celular { display: none; font-size: .75rem; }
 @media (max-width: 600px) { .so-celular { display: inline; } }
 

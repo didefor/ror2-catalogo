@@ -1,0 +1,269 @@
+/* =====================================================================
+   Tema "Terminal UES" — camada visual por cima do style.css
+   Inspirado na interface do Risk of Rain 2 (logbook / HUD da nave UES):
+   ardósia azulada, linhas finas, cantoneiras nos painéis, dourado do
+   teleportador para estado ativo e ciano holográfico para foco/links.
+   Regras: 1 raio pequeno para tudo, 1 escala de espaçamento, motion só
+   como resposta a uma ação da pessoa.
+   ===================================================================== */
+/* fontes locais (licença SIL OFL, via @fontsource) */
+@font-face { font-family: "Chakra Petch"; src: url("../fonts/chakra-petch-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url("../fonts/chakra-petch-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Chakra Petch"; src: url("../fonts/chakra-petch-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+:root {
+  /* cores */
+  --fundo: #121920;      /* ardósia da nave */
+  --fundo2: #18212b;     /* painel */
+  --fundo3: #212d39;     /* painel elevado / hover */
+  --borda: #2d3c4b;      /* linha fina */
+  --borda2: #42576b;     /* linha forte / hover */
+  --texto: #e6ecef;      /* osso */
+  --fraco: #8fa3b4;      /* texto secundário */
+  --destaque: #f2b33d;   /* dourado do teleportador: estado ativo/selecionado */
+  --ciano: #5fd4e6;      /* holograma UES: foco e links */
+  --brk: #5d7488;        /* cantoneiras */
+
+  /* forma e espaço */
+  --raio: 3px;
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px;
+  --alt-ctl: 38px;       /* altura padrão de botões e campos */
+
+  /* tipografia */
+  --f-ui: "Chakra Petch", "Bahnschrift", "Segoe UI", sans-serif;
+  --f-txt: "Barlow", "Segoe UI", system-ui, sans-serif;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ---------- Base ---------- */
+body {
+  font-family: var(--f-txt); font-size: 15.5px; line-height: 1.55;
+  background-color: var(--fundo);
+  /* grade de terminal bem discreta */
+  background-image:
+    linear-gradient(rgba(143,163,180,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143,163,180,.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-attachment: fixed;
+}
+h1, h2, h3, h4, .logo, #abas a, .passos [data-passo], button, .badge, .tot-risco, .inv-n, .tab-attr th {
+  font-family: var(--f-ui);
+}
+h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: .01em; }
+h2 {
+  font-size: 1.22rem; font-weight: 600; letter-spacing: .02em;
+  margin-top: var(--e6); padding-bottom: var(--e2); border-bottom: 1px solid var(--borda);
+  /* traço dourado no início da linha da seção */
+  background: linear-gradient(var(--destaque), var(--destaque)) left bottom / 40px 2px no-repeat;
+}
+h3 { font-weight: 600; letter-spacing: .01em; }
+::selection { background: rgba(95,212,230,.3); }
+a { text-underline-offset: 3px; }
+.intro p, .meta, .en, small { color: var(--fraco); }
+.intro { margin-bottom: var(--e4); }
+.intro p { font-size: 1rem; }
+
+/* foco visível e consistente */
+:focus-visible, input:focus, select:focus, button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--ciano); outline-offset: 2px;
+}
+
+/* ---------- Topo (HUD) ---------- */
+.topo {
+  background: rgba(18,25,32,.92);
+  border-bottom: 1px solid var(--borda);
+  box-shadow: 0 1px 0 rgba(242,179,61,.08);
+}
+.logo { font-size: 1.05rem; font-weight: 700; letter-spacing: .06em; }
+.logo span { color: var(--destaque); }
+#abas { gap: 0; margin-top: var(--e2); }
+#abas a {
+  position: relative; padding: 9px 14px 10px; font-weight: 600; font-size: .95rem; letter-spacing: .02em;
+  border-bottom: 0; color: var(--fraco);
+  transition: color .15s ease;
+}
+#abas a::after {
+  content: ''; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; background: var(--destaque);
+  transform: scaleX(0); transition: transform .2s var(--ease-out);
+}
+#abas a.ativa { color: var(--texto); }
+#abas a.ativa::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) { #abas a:hover { color: var(--texto); } }
+
+/* ---------- Campos ---------- */
+#busca-global input, .filtros input, .filtros select, #mb-salvar-form input, .nivel input[type="number"], .mb-ctl input {
+  height: var(--alt-ctl); border-radius: var(--raio); background: var(--fundo2); border: 1px solid var(--borda);
+  font-family: var(--f-txt); transition: border-color .15s ease;
+}
+.filtros select { padding-right: 32px; }
+@media (hover: hover) and (pointer: fine) {
+  #busca-global input:hover, .filtros input:hover, .filtros select:hover { border-color: var(--borda2); }
+}
+input[type="range"] { accent-color: var(--destaque); }
+
+/* ---------- Botões (um sistema só) ---------- */
+.acoes button, #mb-salvar-form button, .combo-cab button, .pb-btns button, .chips button, .leg-risco button,
+.inv-ctl button, .salva, .info-btn {
+  font-family: var(--f-ui);
+}
+.acoes button, #mb-salvar-form button, .combo-cab button {
+  min-height: 34px; padding: 6px 14px; border-radius: var(--raio); background: var(--fundo3);
+  border: 1px solid var(--borda2); font-weight: 600; font-size: .86rem; letter-spacing: .02em;
+  transition: border-color .15s ease, background-color .15s ease, transform .12s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .acoes button:hover, .combo-cab button:hover, #mb-salvar-form button:hover { border-color: var(--destaque); background: #273443; }
+}
+/* botão principal: canto cortado, como os prompts do jogo */
+.btn-prim, .pb-btns button:not([data-p-menos]) {
+  background: var(--destaque); color: #1b1404; border: 0; border-radius: 0; font-family: var(--f-ui);
+  font-weight: 700; letter-spacing: .03em;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  transition: filter .15s ease, transform .12s var(--ease-out);
+}
+.btn-prim { padding: 11px 22px; }
+@media (hover: hover) and (pointer: fine) { .btn-prim:hover, .pb-btns button:not([data-p-menos]):hover { filter: brightness(1.1); } }
+/* resposta ao toque/clique */
+.acoes button:active, .combo-cab button:active, #mb-salvar-form button:active, .btn-prim:active,
+.pb-btns button:active, .chips button:active, .leg-risco button:active, .inv-ctl button:active { transform: scale(.97); }
+
+/* chips/filtros: etiquetas retas, não pílulas */
+.chips button, .leg-risco button {
+  border-radius: var(--raio); min-height: 32px; padding: 5px 12px; font-size: .86rem; font-weight: 600;
+  background: var(--fundo2); border: 1px solid var(--borda);
+  transition: border-color .15s ease, background-color .15s ease, transform .12s var(--ease-out);
+}
+.chips button.on, .leg-risco button.on {
+  background: var(--fundo3); border-color: var(--c, var(--destaque));
+  box-shadow: inset 0 -2px 0 var(--c, var(--destaque)); outline: 0;
+}
+@media (hover: hover) and (pointer: fine) { .chips button:hover, .leg-risco button:hover { border-color: var(--borda2); } }
+
+/* ---------- Painéis com cantoneiras ---------- */
+.lat-bloco, .quebrada, .tot, .hab, .art, .mb-hab, .lista-rar li, .skin, .card-surv, .tip, .painel-build {
+  border-radius: var(--raio);
+  border-color: var(--borda);
+  background:
+    linear-gradient(var(--brk), var(--brk)) top left / 10px 1px no-repeat,
+    linear-gradient(var(--brk), var(--brk)) top left / 1px 10px no-repeat,
+    linear-gradient(var(--brk), var(--brk)) bottom right / 10px 1px no-repeat,
+    linear-gradient(var(--brk), var(--brk)) bottom right / 1px 10px no-repeat,
+    var(--fundo2);
+}
+.lat-bloco { padding: var(--e3) var(--e4); }
+.lat-bloco h3, details.lat-bloco summary h3 { font-size: .98rem; letter-spacing: .02em; }
+
+/* cartões clicáveis: sem pulo, só a linha acende */
+.card-surv, .tile, .tile-mini, .mb-hab, .res a {
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.card-surv { padding: var(--e4) var(--e3); }
+@media (hover: hover) and (pointer: fine) {
+  .card-surv:hover, .tile:hover { transform: none; border-color: var(--borda2); background-color: var(--fundo3); }
+  .card-surv:hover { --brk: var(--destaque); }
+  .tile-mini:hover, .mb-hab:hover { background-color: var(--fundo3); }
+}
+.card-surv strong { font-family: var(--f-ui); font-weight: 600; letter-spacing: .02em; }
+
+/* ícones de itens: moldura de slot */
+.tile, .tile-mini, .inv-item, .mini-item, .res a, .salva {
+  border-radius: var(--raio);
+}
+.tile { background: var(--fundo2); padding: var(--e3) var(--e2) var(--e2); }
+.tile .nome { font-family: var(--f-ui); font-weight: 600; letter-spacing: .01em; }
+.tile-mini { font-family: var(--f-txt); font-size: .76rem; }
+.tile-mini.tem { background: #1d2a24; }
+.retrato { border-radius: var(--raio); background: var(--fundo3); }
+
+.badge { border-radius: 2px; font-weight: 600; letter-spacing: .04em; padding: 1px 6px; }
+
+/* ---------- Montador ---------- */
+.mb-cab .retrato { width: 76px; height: 76px; }
+.mb-nome h1 { font-size: 1.75rem; }
+.passos { gap: 0; }
+.passos [data-passo] {
+  position: relative; border-bottom: 0; padding: 10px 16px; font-weight: 600; letter-spacing: .02em;
+  transition: color .15s ease;
+}
+.passos [data-passo]::after {
+  content: ''; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 2px; background: var(--destaque);
+  transform: scaleX(0); transition: transform .2s var(--ease-out);
+}
+.passos [data-passo].on::after { transform: scaleX(1); }
+.mb-hab.on { background-color: #2a2412; border-color: var(--destaque); box-shadow: inset 0 0 0 1px var(--destaque); --brk: var(--destaque); }
+.mb-layout { gap: var(--e5); }
+#mb-lateral { gap: var(--e3); }
+.lat-stats { --brk: var(--destaque); }
+.tab-attr th { font-weight: 500; letter-spacing: .01em; }
+.tab-attr td { font-variant-numeric: tabular-nums; }
+.tab-attr tr + tr th, .tab-attr tr + tr td { border-top-color: #243140; }
+.inv-item { background: var(--fundo2); }
+.inv-n { font-weight: 700; }
+.inv-ctl button { border-radius: 2px; }
+.sua-build { background: var(--fundo); }
+.sua-build.grudada { background: rgba(18,25,32,.97); border-bottom-color: var(--borda2); }
+details.lat-bloco summary::after { border-radius: 2px; transition: transform .2s var(--ease-out); }
+
+/* ---------- Painel lateral e dica ---------- */
+.painel-caixa {
+  background: var(--fundo2); border-left: 1px solid var(--borda2);
+  box-shadow: inset 2px 0 0 var(--destaque);
+  transition: transform .28s var(--ease-drawer);
+}
+#painel { transition: opacity .2s ease; }
+.fechar { border-radius: var(--raio); background: var(--fundo3); border-color: var(--borda2); transition: border-color .15s ease; }
+@media (hover: hover) and (pointer: fine) { .fechar:hover { border-color: var(--destaque); } }
+.tip {
+  border-radius: var(--raio); background-color: #141c25; border-color: var(--c, var(--borda2));
+  box-shadow: 0 12px 32px rgba(4,8,12,.6);
+  transition: opacity .14s ease, transform .16s var(--ease-out);
+  transform: translateY(4px) scale(.98);
+}
+.tip.on { transform: none; }
+
+/* ---------- Totens / quebradas ---------- */
+.tot { border-left-width: 3px; }
+.quebrada { border-top: 2px solid #e7543a; }
+.tot-img img, .quebrada .mini-ret { border-radius: var(--raio); }
+.tot-txt h3, .quebrada h3 { font-size: 1.02rem; }
+.atalhos-tot a, .atalhos-surv a { border-radius: var(--raio); font-family: var(--f-ui); font-weight: 500; }
+.atalhos-surv { background: rgba(18,25,32,.94); }
+
+/* ---------- Alinhamento geral ---------- */
+main { padding-top: var(--e5); }
+.filtros { gap: var(--e2); margin-bottom: var(--e4); }
+.linha { gap: var(--e2); align-items: stretch; }
+.grade-itens, .grade-surv, .lista-hab, .lista-art, .grade-tot, .lista-quebradas, .grade-skins { gap: var(--e3); }
+.equip-slot, .inventario { gap: var(--e2); }
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  body { font-size: 15px; background-size: 32px 32px; }
+  h1 { font-size: 1.55rem; }
+  #abas a { padding: 9px 12px 10px; font-size: .9rem; }
+  .painel-caixa { border-radius: var(--raio) var(--raio) 0 0; border-left: 0; border-top: 1px solid var(--borda2); box-shadow: inset 0 2px 0 var(--destaque); }
+}
+
+/* ---------- Menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #abas a::after, .passos [data-passo]::after { transition: none; }
+  .painel-caixa, .tip { transform: none !important; }
+  .acoes button:active, .btn-prim:active, .chips button:active { transform: none; }
+}
+
+/* campos com altura fixa: sem padding vertical para o texto não cortar */
+#busca-global input, .filtros input, .filtros select, #mb-salvar-form input, .nivel input[type="number"] {
+  padding-top: 0; padding-bottom: 0; line-height: normal;
+}
+@media (max-width: 600px) {
+  .topo-linha { flex-wrap: nowrap; gap: var(--e2); }
+  #busca-global { min-width: 0; }
+  .logo { font-size: .95rem; letter-spacing: .03em; }
+}
