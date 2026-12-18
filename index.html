@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1116">
+  <title>Risk of Rain 2 — Montador de Build e Catálogo PT-BR</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-linha">
+      <a class="logo" href="#/montar">RoR2 <span>Catálogo</span></a>
+      <form id="busca-global" role="search"><input type="search" placeholder="Buscar item, habilidade, personagem…" aria-label="Busca geral"></form>
+      <label class="toggle" title="Mostra o nome e o texto originais em inglês"><input type="checkbox" id="mostrar-en"> <span>Mostrar original (EN)</span><b aria-hidden="true" class="so-celular">EN</b></label>
+    </div>
+    <nav id="abas" aria-label="Seções"></nav>
+  </header>
+  <main id="app"></main>
+  <div id="painel" aria-hidden="true">
+    <div class="painel-caixa" role="dialog" aria-label="Detalhes">
+      <button class="fechar" aria-label="Fechar">×</button>
+      <div id="painel-conteudo"></div>
+    </div>
+  </div>
+  <script src="data/catalogo.js"></script>
+  <script src="js/textos.js"></script>
+  <script src="js/builds.js"></script>
+  <script src="js/combinacoes.js"></script>
+  <script src="js/sinergias.js"></script>
+  <script src="js/desafios.js"></script>
+  <script src="js/montador.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

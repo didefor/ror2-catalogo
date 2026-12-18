@@ -1,0 +1,110 @@
+#Commando	Comando	O Comando é um personagem pau para toda obra, confiável em qualquer situação do jogo.	..e assim ele partiu, com novas ordens e novas perguntas.	..e assim ele desapareceu, mais um número entre os desaparecidos.	Pistoleiro Encurralado
+Double Tap	Tiro Duplo	Atira rapidamente num inimigo causando [d]100% de dano[/].
+Phase Round	Projétil de Fase	Dispara uma bala [d]perfurante[/] que causa [d]300% de dano[/]. Causa [d]40%[/] a mais de dano a cada inimigo que atravessa.
+Phase Blast	Rajada de Fase	Dispara duas rajadas de curto alcance que causam [d]8x200% de dano[/] no total.
+Tactical Dive	Mergulho Tático	[u]Rola[/] por uma curta distância.
+Tactical Slide	Deslize Tático	[u]Desliza[/] pelo chão por uma curta distância. Você pode [d]atirar enquanto desliza[/].
+Suppressive Fire	Fogo de Supressão	[k]Atordoante[/]. Atira várias vezes causando [d]100% de dano[/] por bala. O número de tiros aumenta com a velocidade de ataque.
+Frag Grenade	Granada de Fragmentação	Arremessa uma granada que explode causando [d]700% de dano[/]. Guarda até 2.
+Sabotage	Sabotagem	Arremessa 3 explosivos que [u]grudam[/] em superfícies. Quando [d]atacados[/], eles [d]eletrocutam[/] os inimigos causando [d]400% de dano[/].
+#Huntress	Caçadora	A Caçadora é uma sobrevivente extremamente ágil, porém frágil, com alto potencial de dano.	..e assim ela partiu, ansiando pela próxima grande caçada.	..e assim ela desapareceu, para nunca mais coletar.	Juíza, Júri e Carrasco
+Strafe	Rajada Lateral	[k]Ágil[/]. Dispara rapidamente uma flecha teleguiada que causa [d]150% de dano[/].
+Flurry	Saraivada	[k]Ágil[/]. Puxa uma saraivada de [d]3[/] flechas teleguiadas que causam [d]3x100% de dano[/]. Acertos Críticos disparam [d]6[/] flechas.
+Laser Glaive	Glaive Laser	Arremessa uma glaive teleguiada que ricocheteia até [d]6[/] vezes causando [d]250% de dano[/]. O dano aumenta [d]10%[/] a cada ricochete.
+Laser Cyclone	Ciclone Laser	Arremessa uma glaive giratória que causa [d]600% de dano por segundo[/]. Ao pegar a glaive, repita o comando para fazer malabarismo com o ciclone. O dano aumenta [d]+600%[/] a cada malabarismo.
+Blink	Lampejo	[u]Desaparece[/] e se [u]teletransporta[/] para frente.
+Phase Blink	Lampejo de Fase	[k]Ágil[/]. [u]Desaparece[/] e se [u]teletransporta[/] por uma curta distância. Guarda até [u]3[/] cargas.
+Arrow Rain	Chuva de Flechas	Se [u]teletransporta[/] para o céu. Mira uma área para fazer chover flechas, [u]desacelerando[/] todos os inimigos e causando [d]225% de dano por segundo[/].
+Ballista	Balista	Se [u]teletransporta[/] para trás e para o céu. Dispara até [d]3[/] projéteis de energia que causam [d]3x900% de dano[/].
+#Bandit	Bandido	O Bandido é um personagem de combos que exige habilidade e desfere ataques pelas costas devastadores enquanto entra e sai da furtividade.	..e assim ele partiu, grato pela sorte.	..e assim ele desapareceu, cheio de arrependimento.	Fora da Lei Desesperado
+Backstab	Pelas Costas	Todos os ataques pelas [d]costas[/] são [d]Acertos Críticos[/].
+Burst	Rajada	Dispara uma rajada de escopeta causando [d]5x100% de dano[/]. Guarda até 4 cartuchos.
+Blast	Disparo	Dispara um tiro de rifle causando [d]330% de dano[/]. Guarda até 4 balas.
+Serrated Dagger	Adaga Serrilhada	Avança e golpeia causando [d]360% de dano[/]. Acertos Críticos também causam [k]hemorragia[/].
+Serrated Shiv	Estilete Serrilhado	Arremessa uma lâmina escondida causando [d]240% de dano[/]. Acertos Críticos também causam [k]hemorragia[/].
+Smoke Bomb	Bomba de Fumaça	[k]Atordoante[/]. Causa [d]200% de dano[/], fica [u]invisível[/] e depois causa [d]200% de dano[/] de novo.
+Lights Out	Apagar as Luzes	[k]Matador[/]. Dispara um tiro de revólver causando [d]600% de dano[/]. Abates [u]reiniciam todas as suas recargas[/].
+Desperado	Desperado	[k]Matador[/]. Dispara um tiro de revólver causando [d]600% de dano[/]. Abates dão [d]fichas acumuláveis[/] que aumentam em [d]10%[/] o dano do Desperado.
+#MUL-T	MUL-T	MUL-T é um sobrevivente agressivo que tem as ferramentas certas para qualquer trabalho!	..e assim ele partiu, pronto para recarregar.	..e assim ele desapareceu, inativo para sempre.	Ferramenta Certa para o Trabalho Errado
+Multifunctional	Multifuncional	MUL-T pode carregar [u]dois equipamentos[/] ao mesmo tempo. O equipamento ativo é trocado usando [d]Reequipar[/].
+Auto-Nailgun	Pregadeira Automática	Dispara pregos rapidamente causando [d]70% de dano[/]. Termina com uma rajada de [d]12[/] pregos.
+Rebar Puncher	Perfurador de Vergalhão	Dispara um vergalhão perfurante que causa [d]600% de dano[/].
+Scrap Launcher	Lançador de Sucata	Dispara um foguete que explode causando [d]360% de dano[/]. Guarda até 4.
+Power-Saw	Serra Elétrica	Serra os inimigos próximos causando [d]1000% de dano por segundo[/].
+Blast Canister	Lata Explosiva	[k]Atordoante[/]. Lança uma lata causando [d]220% de dano[/]. Solta minibombas [d]atordoantes[/] que causam [d]5x44% de dano[/].
+Transport Mode	Modo Transporte	[k]Pesado[/]. Dispara para frente, ganhando [u]200 de armadura[/] e [u]220% de velocidade de movimento[/]. Causa [d]250% de dano[/] aos inimigos.
+Retool	Reequipar	Carrega passivamente [u]DOIS equipamentos[/] ao mesmo tempo. Ativar 'Reequipar' troca o [u]Equipamento ativo[/] e o [d]ataque primário do MUL-T[/].
+Power Mode	Modo Potência	Entra numa postura pesada, equipando os dois [d]ataques primários[/] ao mesmo tempo. Ganha [u]100 de armadura[/], mas perde [hp]-60% de velocidade de movimento[/].
+#Engineer	Engenheiro	O Engenheiro é uma classe única que exige planejamento e posicionamento para ter sucesso.	..e assim ele partiu, com novas inspirações.	..e assim ele desapareceu, sem conseguir explicar o que seus olhos tinham visto.	Especialista em Fortificação
+Bouncing Grenades	Granadas Saltitantes	Carrega até [d]8[/] granadas que causam [d]100% de dano[/] cada.
+Laser Cutter	Cortador Laser	Carrega um laser pesado que causa [d]270% a 630% de dano por segundo[/] e [h]cura[/] torres e drones.
+Pressure Mines	Minas de Pressão	Coloca uma mina de dois estágios que causa [d]300% de dano[/], ou [d]900% de dano[/] se estiver totalmente armada. Coloca até 4.
+Spider Mines	Minas-Aranha	Coloca uma mina robô que causa [d]600% de dano[/] quando um inimigo passa perto. Coloca até 4.
+Bubble Shield	Escudo-Bolha	Coloca um [u]escudo impenetrável[/] que bloqueia todo o dano recebido.
+Thermal Harpoons	Arpões Térmicos	Entra no [u]modo de marcar alvos[/] para lançar arpões teleguiados por calor que causam [d]500% de dano[/] cada. Guarda até 4.
+Paint Target	Marcar Alvo	Segure para marcar alvos para os seus Arpões Térmicos.
+TR12 Gauss Auto-Turret	Torre Automática Gauss TR12	Coloca uma torre que [u]herda todos os seus itens.[/] Dispara um canhão causando [d]100% de dano[/]. Coloca até 2.
+TR58 Carbonizer Turret	Torre Carbonizadora TR58	Coloca uma torre [u]móvel[/] que [u]herda todos os seus itens.[/] Dispara um laser que causa [d]200% de dano por segundo[/] e [u]desacelera os inimigos[/]. Coloca até 2.
+#Artificer	Artífice	A Artífice é uma sobrevivente de alto dano explosivo que se sai bem contra grandes grupos e contra chefes.	..e assim ela partiu, apaixonada por uma nova paixão: explorar.	..e assim ela desapareceu, deixando seu lugar vago para sempre.	Arauto da Casa Além
+ENV Suit	Traje ENV	Segurar o botão de pulo faz a Artífice [u]flutuar no ar[/].
+Flame Bolt	Projétil de Chamas	[k]Incendiar[/]. [k]Rápido[/]. Dispara um projétil que causa [d]280% de dano[/]. Guarda até 4.
+Plasma Bolt	Projétil de Plasma	[k]Rápido[/]. Dispara um projétil que causa [d]280% de dano[/] e [d]explode[/] numa área pequena. Guarda até 4.
+Charged Nano-Bomb	Nanobomba Carregada	[k]Atordoante[/]. Carrega uma nanobomba [d]explosiva[/] que causa [d]400% a 2000%[/] de dano.
+Cast Nano-Spear	Lançar Nanolança	[k]Congelante[/]. Carrega uma nanolança [d]perfurante[/] que causa [d]400% a 1200%[/] de dano.
+Snapfreeze	Congelamento Instantâneo	[k]Congelante[/]. Cria uma barreira que fere os inimigos causando [d]100% de dano[/].
+Tectonic Blast	Explosão Tectônica	Dispara um leque de estilhaços que causam [d]8x100% de dano[/] e cobrem os inimigos de [k]óleo[/].
+Flamethrower	Lança-Chamas	[k]Incendiar[/]. Queima todos os inimigos à sua frente causando [d]2000% de dano[/].
+Ion Surge	Surto Iônico	[k]Atordoante[/]. Dispara para o céu causando [d]800% de dano[/].
+#Mercenary	Mercenário	O Mercenário é um sobrevivente corpo a corpo que exige habilidade e usa suas várias esquivas para entrar e sair do combate.	..e assim ele partiu, sonhando com boa comida e uma noite tranquila.	..e assim ele desapareceu, reduzido a lenda.	Lâmina de Aluguel
+Cybernetic Enhancements	Aprimoramentos Cibernéticos	O Mercenário pode [u]pular duas vezes[/].
+Laser Sword	Espada Laser	[k]Ágil[/]. Golpeia à frente causando [d]130% de dano[/]. Todo 3º golpe atinge uma área maior e [k]Expõe[/] os inimigos.
+Whirlwind	Redemoinho	Golpeia rapidamente duas vezes na horizontal, causando [d]2x200% de dano[/]. No ar, golpeia na vertical.
+Rising Thunder	Trovão Ascendente	Desfere um gancho cortante que causa [d]550% de dano[/] e lança você no ar.
+Blinding Assault	Investida Ofuscante	[k]Atordoante[/]. Avança causando [d]300% de dano[/]. Se acertar um inimigo, [d]você pode avançar de novo[/], até [d]3[/] vezes no total.
+Focused Assault	Investida Focada	[k]Atordoante[/]. Avança causando [d]700% de dano[/] e [k]Expondo[/] os inimigos após [u]1 segundo[/].
+Eviscerate	Eviscerar	Mira o inimigo mais próximo e o ataca várias vezes causando [d]110% de dano[/]. [u]Você não pode ser atingido durante o efeito[/].
+Slicing Winds	Ventos Cortantes	Dispara um vento de lâminas que ataca até [d]3[/] inimigos causando [d]8x100% de dano[/]. O último golpe [k]Expõe[/] os inimigos.
+#REX	REX	REX é metade robô, metade planta e usa a própria vida para lançar habilidades devastadoras à distância. Nem a planta nem o robô sobreviveriam sozinhos neste planeta, mas felizmente eles têm um ao outro.	..e assim ele partiu, pronto para crescer e virar algo maior.	..e assim ele desapareceu, ainda sendo um só.	Simbiontes
+Natural Toxins	Toxinas Naturais	Certos ataques [k]Enfraquecem[/] os inimigos atingidos, reduzindo velocidade de movimento, armadura e dano.
+DIRECTIVE: Inject	DIRETIVA: Injetar	Dispara 3 seringas causando [d]3x80% de dano[/]. A última seringa [k]Enfraquece[/] e [h]cura 60% do dano causado[/].
+DIRECTIVE: Drill	DIRETIVA: Perfurar	Lança uma série de sementes para o céu, que caem causando [d]450% de dano por segundo[/].
+Seed Barrage	Bombardeio de Sementes	[k]15% PV[/]. Lança um morteiro para o céu causando [d]450% de dano[/].
+DIRECTIVE: Disperse	DIRETIVA: Dispersar	Dispara um [k]Estrondo Sônico[/] que [k]Enfraquece[/] todos os inimigos atingidos.
+Bramble Volley	Saraivada de Espinhos	[k]20% PV[/]. Dispara um [k]Estrondo Sônico[/] que [d]fere[/] os inimigos causando [d]550% de dano[/]. [h]Cura para cada alvo atingido[/].
+Proliferation	Proliferação	[k]20% PV[/]. Arremessa uma flor que atira causando [d]200%[/] de dano. Use a [u]habilidade Utilitária[/] na flor para se teletransportar até ela, consumindo-a e curando [h]20% PV[/]. Coloca até duas.
+DIRECTIVE: Harvest	DIRETIVA: Colheita	Dispara um projétil que causa [d]330% de dano[/] e [d]injeta[/] um inimigo. Ao morrer, ele solta vários [h]frutos curativos[/] que curam [h]25% PV[/].
+Tangling Growth	Crescimento Emaranhado	[k]25% PV[/]. Dispara uma flor que [d]enraíza[/] causando [d]200% de dano[/]. [h]Cura para cada alvo atingido[/].
+#Loader	Carregadora	A Carregadora é uma lutadora lenta, mas poderosa, que usa seu gancho para se mover pelo cenário de um jeito único.	..e assim ela partiu, com o coração ainda acelerado.	..e assim ela desapareceu, com seu impulso interrompido para sempre.	Potência Biônica
+Scrap Barrier	Barreira de Sucata	A Carregadora é [u]imune[/] a dano de queda. Golpear inimigos com as manoplas dá uma [h]barreira temporária[/].
+Knuckleboom	Soco Explosivo	Golpeia os inimigos próximos causando [d]320% de dano[/].
+Grapple Fist	Punho Gancho	Dispara sua manopla para frente, [u]puxando[/] você até o alvo.
+Spiked Fist	Punho Espinhoso	[k]Atordoante[/]. Dispara sua manopla para frente causando [d]320% de dano[/]. [u]Puxa[/] você até alvos pesados. Alvos leves são [u]puxados até VOCÊ[/].
+Charged Gauntlet	Manopla Carregada	[k]Pesado[/]. Carrega um soco [u]perfurante[/] que causa [d]600% a 2700% de dano[/].
+Thunder Gauntlet	Manopla do Trovão	[k]Pesado[/]. Carrega um soco de [u]alvo único[/] que causa [d]2100% de dano[/] e [d]eletrocuta[/] os inimigos num cone causando [d]1000% de dano[/].
+M551 Pylon	Pilar M551	Arremessa um pilar flutuante que [d]eletrocuta[/] até [d]6[/] inimigos próximos causando [d]100% de dano[/]. Pode ser usado com o [u]gancho[/].
+Thunderslam	Pancada Trovejante	[k]Atordoante[/]. Bate os punhos no chão, causando [d]2000%[/] de dano no impacto.
+#Acrid	Acrid	Acrid é um híbrido de curto alcance que usa venenos poderosos para derreter inimigos resistentes.	..e assim ele partiu, com ilusões de liberdade.	..e assim ele desapareceu, capturado pela última vez.	Cobaia
+Poison	Veneno	Ataques [k]Venenosos[/] aplicam um forte dano ao longo do tempo.
+Blight	Praga	Ataques que aplicariam [h]Veneno[/] aplicam [d]Praga[/] acumulável, que causa [d]60% de dano por segundo[/].
+Vicious Wounds	Feridas Cruéis	Dilacera um inimigo causando [d]200% de dano[/]. Todo 3º golpe é [k]Regenerativo[/] e causa [d]400% de dano[/].
+Neurotoxin	Neurotoxina	[k]Venenoso[/]. Cospe bile tóxica causando [d]240% de dano[/].
+Ravenous Bite	Mordida Voraz	[k]Venenoso[/]. [k]Matador[/]. [k]Regenerativo[/]. Morde um inimigo causando [d]320% de dano[/].
+Caustic Leap	Salto Cáustico	[k]Venenoso[/]. [k]Atordoante[/]. Salta no ar causando [d]320% de dano[/]. Deixa ácido que causa [d]25% de dano[/].
+Frenzied Leap	Salto Frenético	[k]Atordoante[/]. Salta no ar causando [d]550% de dano[/]. [u]Reduz[/] a recarga em [u]2s[/] para cada inimigo atingido.
+Epidemic	Epidemia	[k]Venenoso[/]. Libera uma doença mortal que causa [d]100% de dano[/]. A doença se espalha para até [d]20[/] alvos.
+Cloying Breath	Hálito Enjoativo	[k]Venenoso[/]. Solta uma nuvem persistente de hálito tóxico que causa [d]240% de dano por segundo[/].
+#Captain	Capitão	O Capitão é um sobrevivente único que controla o campo de batalha com utilidade e dano, com a ajuda da UES Safe Travels.	..e assim ele partiu, com uma nova história para contar.	..e assim ele desapareceu, livre de uma vida inteira de papelada.	Veterano Cansado
+Defensive Microbots	Microrrobôs Defensivos	Ganha passivamente [u]Microrrobôs[/] que [u]abatem projéteis inimigos próximos[/]. Os [u]drones[/] também recebem [u]Microrrobôs[/].
+Vulcan Shotgun	Escopeta Vulcan	Dispara uma rajada de chumbos que causam [d]8x120% de dano[/]. Carregar o ataque diminui a [u]dispersão[/].
+Power Tazer	Taser Potente	[k]Chocante[/]. Dispara um taser rápido que causa [d]100% de dano[/]. Vai mais longe se ricochetear.
+Orbital Probe	Sonda Orbital	[k]Atordoante[/]. Pede até [d]3[/] Sondas Orbitais à [d]UES Safe Travels[/]. Cada sonda causa [d]1000% de dano[/].
+OGM-72 'DIABLO' Strike	Ataque OGM-72 'DIABLO'	[k]Atordoante[/]. Pede um [d]ataque cinético[/] à [d]UES Safe Travels[/]. Após [u]20 segundos[/], causa [d]40.000% de dano[/] a TODOS os personagens.
+Orbital Supply Beacon	Sinalizador de Suprimentos Orbital	Pede um Sinalizador de Suprimentos [u]permanente[/]. Só pode ser pedido [u]duas vezes por fase[/].
+Beacon: Healing	Sinalizador: Cura	[h]Cura[/] todos os aliados próximos em [h]10%[/] da [h]vida máxima[/] por segundo.
+Beacon: Hacking	Sinalizador: Hackear	[u]Hackeia[/] todos os itens compráveis próximos até custarem [u]$0[/] com o tempo.
+Beacon: Resupply	Sinalizador: Reabastecer	[u]Recarrega o Equipamento[/] ao usar.
+Beacon: Shocking	Sinalizador: Choque	Dá [d]Choque[/] periodicamente em todos os inimigos próximos, imobilizando-os.
+#Railgunner	Atiradora de Trilho	A Atiradora de Trilho é uma sobrevivente de longo alcance e alvo único que pode matar instantaneamente qualquer alvo prioritário, de qualquer distância.	..e assim ela partiu, pronta para dar o seu tiro.	..e assim ela desapareceu, fora de vista.	Nômade Esquecida
+Magnetic Accelerator	Acelerador Magnético	Toda a [d]Chance de Acerto Crítico[/] é convertida em [d]Dano de Acerto Crítico[/].
+XQR Smart Round System	Sistema de Munição Inteligente XQR	Dispara balas rastreadoras agressivas causando [d]100% de dano[/].
+M99	M99	Lança um projétil pesado causando [d]1000% de dano[/].

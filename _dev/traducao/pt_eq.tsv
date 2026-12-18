@@ -1,0 +1,54 @@
+CommandMissile	Lança-Mísseis Descartável	Dispara um enxame de mísseis.	Dispara um enxame de [d]12[/] mísseis que causam [d]12x300% de dano[/].
+Fruit	Fruta Estrangeira	Cura ao usar.	Cura instantaneamente [h]50% da sua vida máxima[/].
+Meteor	Meteorito Brilhante	Faz chover meteoros do céu, [hp]ferindo inimigos e aliados.[/]	[d]Faz chover meteoros[/] do céu, ferindo TODOS os personagens com [d]600% de dano por explosão[/]. Dura 20 segundos.
+Blackhole	Cubo Primordial	Dispara um buraco negro que puxa os inimigos.	Dispara um buraco negro que [u]puxa os inimigos num raio de 30m para o centro[/]. Dura 10 segundos.
+CritOnUse	HUD Ocular	Ganhe 100% de chance de Acerto Crítico por 8 segundos.	Ganhe [d]+100% de chance de Acerto Crítico[/] por 8 segundos.
+DroneBackup	O Reforço	Chame drones como reforço. Dura 25 segundos.	Chama [d]4 Drones de Ataque[/] para lutar por você. Dura 25 segundos.
+BFG	Acumulador de Préons	Dispara uma bola de energia que eletrocuta os inimigos próximos antes de detonar.	Dispara tentáculos de préons que eletrocutam inimigos num raio de 35m, causando até [d]600% de dano por segundo[/]. Ao contato, detona numa enorme explosão de 20m causando [d]4000% de dano[/].
+Jetpack	Crisálida Leitosa	Ganhe voo temporário.	Cria asas e [u]voa por 15 segundos[/]. Ganha [u]+20% de velocidade de movimento[/] e [u]impulso para frente ao pular[/] durante o efeito.
+Lightning	Capacitor Real	Invoca um raio sobre o monstro mirado.	Invoca um raio sobre o monstro mirado, causando [d]3000% de dano[/] e [d]atordoando[/] os monstros próximos.
+GoldGat	O Financiador Coletivo	Ative para atirar. Custa ouro por bala.	Dispara uma rajada contínua que causa [d]100% de dano por bala[/]. Custa $1 por bala. O custo aumenta com o tempo.
+PassiveHealing	Fada-da-Madeira Retorcida	Cura ao longo do tempo. Ative para enviar a um aliado.	Ganhe uma Fada-da-Madeira que cura [h]1,5% da sua vida máxima por segundo[/]. Pode ser enviada a um aliado para curá-lo em [h]10% da vida máxima dele[/].
+EliteFireEquipment	Distinção de Ifrit	Torne-se um aspecto do fogo.	Torne-se um aspecto do fogo.
+EliteLightningEquipment	Silêncio Entre Dois Raios	Torne-se um aspecto do relâmpago.	Torne-se um aspecto do relâmpago.
+EliteIceEquipment	O Abraço Cortante Dela	Torne-se um aspecto do gelo.	Torne-se um aspecto do gelo.
+ElitePoisonEquipment	Réplica de N'kuhana	Torne-se um aspecto da corrupção.	Torne-se um aspecto da corrupção.
+EliteHauntedEquipment	Diadema Espectral	Torne-se um aspecto da incorporeidade.	Torne-se um aspecto da incorporeidade.
+EliteLunarEquipment	Design Compartilhado	Torne-se um aspecto da perfeição.	Torne-se um aspecto da perfeição.
+BurnNearby	Tintura Infernal	Queima tudo por perto... [hp]incluindo você e os aliados.[/]	Incendeia TODOS os personagens num raio de 15m por 12s, causando [d]5% da sua vida máxima por segundo como queimadura[/]. A queimadura é [d]0,5x[/] em você, [d]0,25x[/] nos aliados e [d]24x[/] mais forte nos inimigos.
+Scanner	Scanner de Radar	Revela todos os interativos próximos.	[u]Revela[/] todos os interativos num raio de 500m por [u]10 segundos[/].
+CrippleWard	Efígie do Luto	Solta uma efígie permanente que debilita TODOS os personagens dentro dela. Até 5 podem ser colocadas.	TODOS os personagens dentro ficam [u]50% mais lentos[/] e têm a [d]armadura reduzida em 20[/]. É possível colocar até [u]5[/].
+Gateway	Vaso Excêntrico	Cria um túnel quântico entre dois locais.	Cria um [u]túnel quântico[/] de até [u]1000m[/] de comprimento. Dura 30 segundos.
+Tonic	Tônico de Espinélio	Ganhe um enorme aumento em TODOS os atributos. [hp]Chance de ganhar uma aflição que reduz TODOS os atributos.[/]	Beba o Tônico e ganhe um bônus por 20 segundos. Aumenta o [d]dano[/] em [d]+100%[/], a [d]velocidade de ataque[/] em [d]+70%[/], a [d]armadura[/] em [d]+20[/], a [h]vida máxima[/] em [h]+50%[/], a [h]regeneração de vida passiva[/] em [h]+300%[/] e a [u]velocidade de movimento[/] em [u]+30%[/]. ⏎ Quando o efeito acaba, você tem [hp]20%[/] de chance de ganhar uma [hp]Aflição do Tônico, que reduz todos os atributos[/] em [hp]-5%[/] [s](-5% por acúmulo)[/].
+QuestVolatileBattery	Conjunto de Combustível	Parece que pode alimentar alguma coisa. [hp]EXTREMAMENTE instável...[/]	Parece que pode alimentar alguma coisa. [hp]EXTREMAMENTE instável...[/]
+Cleanse	Chuveiro de Descontaminação	Remove todos os efeitos negativos.	[u]Remove[/] todos os efeitos negativos, incluindo debuffs, dano ao longo do tempo e projéteis próximos.
+FireBallDash	Ovo Vulcânico	Vira uma bola de fogo dracônica veloz, ferindo os inimigos que atravessa.	Vira uma [d]bola de fogo dracônica[/] por [d]5[/] segundos. Causa [d]500% de dano[/] no impacto e explode no final causando [d]800% de dano[/].
+GainArmor	Elefante de Jade	Ganhe muita armadura por 5 segundos.	Ganhe [d]500 de armadura[/] por [u]5 segundos[/].
+Saw	Serrarangue	Arremessa um leque de serras que voltam para você.	Arremessa [d]três grandes lâminas de serra[/] que cortam os inimigos causando [d]3x400%[/] de dano, mais [d]3x100% de dano por segundo[/] enquanto causam [d]sangramento[/]. Podem [d]acertar[/] os inimigos de novo na volta.
+Recycle	Reciclador	Transforma um Item ou Equipamento em outro. Só pode reciclar uma vez.	[u]Transforma[/] um Item ou Equipamento em outro. [u]Só pode ser convertido em outro da mesma raridade uma vez[/].
+LifestealOnHit	Sanguessuga Supermassiva	Cura uma porcentagem do dano causado por 8 segundos.	[h]Cura[/] [h]20%[/] do [d]dano[/] que você causa. Dura [h]8[/] segundos.
+TeamWarCry	Opus de Gorag	Você e todos os aliados entram em frenesi.	Todos os aliados entram em [d]frenesi[/] por [u]7[/] segundos. Aumenta a [u]velocidade de movimento[/] em [u]50%[/] e a [d]velocidade de ataque[/] em [d]100%[/].
+DeathProjectile	Me Perdoe, Por Favor	Arremessa uma boneca amaldiçoada que ativa repetidamente seus efeitos de 'Ao Abater'.	Arremessa uma boneca amaldiçoada que [d]ativa[/] todos os seus efeitos de [d]Ao Abater[/] a cada [u]1[/] segundo por [u]8[/] segundos.
+BossHunter	Tricórnio do Caçador de Troféus	Executa um monstro grande e pega o [d]troféu[/] dele. Consumido ao usar.	[d]Executa[/] qualquer inimigo capaz de gerar uma [d]recompensa única[/], e ele solta esse [d]item[/]. O equipamento é [u]consumido[/] ao usar.
+BossHunterConsumed	Tricórnio do Caçador de Troféus (Consumido)		Até parece estiloso, mas é só isso.
+GummyClone	Goobo Jr.	Cria um clone seu por 30 segundos.	Gera um clone de goma com [d]300% de dano[/] e [h]300% de vida[/]. Some após [u]30[/] segundos.
+Molotov	Molotov (Pacote com 6)	Arremessa 6 molotovs que incendeiam os inimigos ao quebrar.	Arremessa [d]6[/] coquetéis molotov que [d]incendeiam[/] os inimigos causando [d]500% de dano base[/]. Cada molotov deixa uma área em chamas de [d]200% de dano por segundo[/].
+MultiShopCard	Cartão Executivo	Ganhe 10% de cashback em todas as compras. As multilojas continuam abertas.	Sempre que fizer uma compra com ouro, receba [u]10%[/] do ouro gasto de volta. Se a compra for num terminal de [u]multiloja[/], os outros terminais [u]continuam abertos[/].
+VendingMachine	Cafeinador Remoto	Peça uma máquina de refrigerante curativo.	Pede uma [d]Máquina de Venda Eclipse Zero[/] à [d]UES Safe Travels[/]. Entrega garantida em [u]5 segundos[/], causando [d]2000% de dano[/]. [h]Cura[/] até 3 alvos em [h]25% da vida máxima deles[/].
+EliteEarthEquipment	A Garantia Dele	Torne-se um aspecto da terra.	Torne-se um aspecto da terra.
+HealAndRevive	Semente da Vida	Revive o usuário ao morrer ou aliados mortos ao ativar. Consumida ao usar.	Ao ativar, [h]revive[/] [u]Sobreviventes aliados mortos[/]. [u]Morrer[/] segurando este Equipamento [h]traz só você de volta à vida[/]. [h]Reviver[/] dá [h]3s de invulnerabilidade[/] e [u]consome[/] o equipamento.
+HealAndReviveConsumed	Semente da Vida (Consumida)	Ao ativar, planta um broto que solta orbes de cura.	Planta um broto no local mirado que solta [h]orbes de cura[/] que curam [h]2%[/] da [h]vida máxima[/].
+EliteBeadEquipment	A Dádiva Rancorosa Dele	Torne-se um aspecto do rancor.	Torne-se um aspecto do rancor.
+EliteAurelioniteEquipment	Bênção do Aurelionite	Torne-se um aspecto do esplendor.	Torne-se um aspecto do esplendor.
+Parry	Deus Ex Machina	Contra-ataca qualquer dano. Contra-ataques bem-sucedidos [boss]abençoam[/] o próximo ataque, garantindo que seus efeitos ao acertar SEMPRE ativem.	Entra por um instante numa postura de contra-ataque que permite aparar [u]todo e QUALQUER[/] dano. Uma defesa bem-sucedida [h]anula o dano recebido[/], reduz a recarga do equipamento em [d]75%[/] e dá [boss]Bênção[/], fazendo seu próximo ataque SEMPRE ativar seus efeitos ao acertar.
+EliteCollectiveEquipment	Uma Só Mente	Torne-se um aspecto do Coletivo.	Torne-se um aspecto do Coletivo.
+DroneShockDamage	Condutor Defeituoso (Equipamento)	Ataques do sobrevivente e dos drones aplicam Eletrocutado, que pode se espalhar para inimigos próximos quando sofrem dano.	[d]Eletrocuta[/] os inimigos atingidos pelo sobrevivente ou pelos drones, causando [d]+300%[/] de dano a cada [u]1s[/]. Dura [u]5s[/]. Inimigos eletrocutados têm uma pequena chance de [d]eletrocutar[/] inimigos próximos ao sofrer dano. Dano elétrico aumenta essa chance.
+GroundEnemies	Acelerador de Força G	Derruba os inimigos no chão, causando dano e desacelerando os inimigos próximos.	Derruba os inimigos num raio de [u]10m[/] no chão e os [u]desacelera[/]. Se a queda for maior que [u]2,5m[/], causa [d]10% de dano[/] por metro de queda. Dura [u]10s[/].
+EliteSecretSpeedEquipment	Além dos Limites	Torne-se um aspecto da velocidade.	???
+IrradiatingLaser	Escavadeira Sobrecarregada	Dispara um laser que irradia o alvo, ferindo os inimigos próximos.	Dispara um laser que irradia os alvos por [u]8[/] segundos, causando [d]3x100%[/] de dano aos inimigos próximos a cada [d]8[/] segundos.
+LunarPortalOnUse	Elegia da Extinção	Prepara um [lunar]Portal Lunar[/] ao usar.	Prepara um [lunar]Portal Lunar[/] para surgir no local do teletransporte, inutilizando o ídolo de pedra.
+EliteGoldEquipment	Coven do Ouro	Torne-se um aspecto da fortuna.	???
+GhostGun	Remorso do Ceifeiro	Invoca um revólver fantasma que dobra o dano ao abater.	Descrição da Arma Fantasma.
+SoulJar	Jarro de Almas	Invoca um fantasma para cada inimigo na tela.	Duplica cada inimigo como um fantasma que luta do seu lado por 15 segundos.
+SpawnAltar	Totem do Sacrifício	Coloca um totem que [hp]ativa o fogo amigo[/] e absorve as almas de todos os personagens mortos no raio dele. Após 60s, gera uma recompensa conforme o número de almas. Consumido ao usar.	Gera um [d]Altar do Sacrifício[/] temporário. Aliados próximos recebem [hp]fogo amigo[/]. Após [d]60s[/], distribui recompensas que aumentam conforme o número e a força dos [d]inimigos e aliados mortos[/] no raio dele. O equipamento é [u]consumido[/] ao usar.
+EliteDeathEquipment	Renascimento de N'kuhana	Torne-se um Aspecto da Morte.	Torne-se um Aspecto da Morte.

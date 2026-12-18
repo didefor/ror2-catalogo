@@ -1,0 +1,105 @@
+Active Reload	Recarga Ativa	Acerte o tempo da recarga para recarregar mais rápido e aumentar o dano do próximo tiro em [d]+500% de dano base[/].
+HH44	HH44	Lança um projétil leve causando [d]400% de dano[/].
+Supercharged Railgun	Canhão de Trilho Supercarregado	Lança um projétil supercarregado causando [d]4000% de dano[/]. O dano de Acerto Crítico é multiplicado por [d]1,5[/].
+Cryocharged Railgun	Canhão de Trilho Criocarregado	[u]Congelante[/]. Lança um projétil super-resfriado causando [d]350% de dano[/].
+M99 Sniper	Sniper M99	Ativa sua [u]mira de longo alcance[/], destacando [k]Pontos Fracos[/] e transformando sua arma num canhão de trilho perfurante de [d]1000% de dano[/].
+HH44 Marksman	Atirador HH44	Ativa sua [u]mira de curto alcance[/], destacando [k]Pontos Fracos[/] e transformando sua arma num canhão de trilho rápido de [d]400% de dano[/].
+Concussion Device	Dispositivo de Concussão	Arremessa um dispositivo que [u]empurra[/] você e todos os inimigos próximos para longe. Guarda até 2.
+Polar Field Device	Dispositivo de Campo Polar	Arremessa um dispositivo que [u]desacelera[/] todos os [u]inimigos e projéteis[/] próximos.
+Supercharge	Supercarga	Dispara uma bala [d]perfurante[/] que causa [d]4000% de dano[/] e [d]150% de dano em Ponto Fraco[/]. Depois, [hp]todas as suas armas ficam desativadas[/] por [hp]5[/] segundos.
+Cryocharge	Criocarga	[k]Congelante[/]. Dispara uma bala [d]perfurante[/] que causa [d]2000% de dano[/].
+#Void Fiend	Demônio do Vazio	O Demônio do Vazio é um sobrevivente corrompido que alterna entre uma forma controlada e uma corrompida, cada uma com pontos fortes e fracos. Administrar essa maldição virou seu destino.	..e assim ele vem... atrás de todos nós.	..e assim ele desapareceu, um sussurro na escuridão.	Amnésico Corrompido
+Void Corruption	Corrupção do Vazio	Com a [k]Corrupção[/] cheia, suas habilidades se transformam em versões mais agressivas.
+Drown	Afogar	Dispara um raio de longo alcance que [u]desacelera[/] e causa [d]300% de dano[/].
+Corrupted Drown	Afogar Corrompido	Dispara um raio de curto alcance que causa [d]2000% de dano[/].
+Flood	Inundar	Dispara um míssil de plasma que causa [d]600% de dano[/]. Com carga total, dispara uma bola de plasma explosiva que causa [d]1100% de dano[/].
+Corrupted Flood	Inundar Corrompido	Dispara uma bomba de plasma em arco que causa [d]1100% de dano[/].
+Trespass	Invadir	[u]Desaparece[/] no Vazio, [u]removendo todos os efeitos negativos[/] enquanto se move num [u]arco para cima[/].
+Corrupted Trespass	Invadir Corrompido	[u]Desaparece[/] no Vazio, [u]removendo todos os efeitos negativos[/] enquanto se move rápido num [u]ângulo para frente[/].
+Suppress	Suprimir	Esmaga [v]25% de Corrupção[/] para se curar em [h]25% da vida máxima[/].
+Corrupted Suppress	Suprimir Corrompido	Esmaga [hp]25% da vida máxima[/] para ganhar [v]25% de Corrupção[/].
+#Seeker	Buscadora	Lutadora meditativa de média distância, a Buscadora usa curas poderosas para manter a si mesma e a equipe de pé.	..e assim ela partiu, carregando o peso do conhecimento.	..e assim ela desapareceu, com uma substituta a caminho.	Adivinha da Casa Além
+Inner Strength	Força Interior	As habilidades ficam mais fortes a cada [u]Tranquilidade, até no máximo 7[/].
+Spirit Punch	Soco Espiritual	Dispara punhos etéreos [d]perfurantes[/] nos inimigos causando [d]250% de dano[/]. Todo 3º golpe explode causando [d]350% de dano[/].
+Unseen Hand	Mão Invisível	[k]Atordoante[/]. Faz surgir do chão uma mão fantasma [d]perfurante[/] que causa [d]750% de dano[/]. [h]Cura 2,6% do dano causado[/].
+Soul Spiral	Espiral de Almas	Manifesta orbes em espiral que causam [d]150% de dano[/]. Os acertos dão [h]barreira temporária[/]. [k]Euforia[/] ao ativar com o máximo de orbes.
+Sojourn	Estadia	[k]Atordoante[/]. Alça [u]voo[/] e explode, causando [d]500% de dano[/]. Troca [hp]25% de vida[/] por segundo por [d]mais dano[/].
+Reprieve	Alívio	Ganha [h]barreira[/] e alça [u]voo[/]. Perder toda a [h]barreira[/] ou colidir cria um [k]ciclone[/] que [h]cura[/] aliados e causa [d]200% de dano[/] por segundo.
+Meditate	Meditar	[k]Concentra a mente[/] para atingir os inimigos com [d]300% de dano[/], [h]curar[/] os aliados próximos e ganhar [k]Tranquilidade[/]. Chegar ao máximo de [k]Tranquilidade[/] [k]Revive[/] aliados e dá [k]Graça Salvadora[/].
+Palm Blast	Golpe de Palma	[u]Carrega[/] uma mão espectral [d]perfurante[/] que causa [d]400% a 700% de dano[/] e [h]cura[/] aliados. Acerte [k]três personagens de uma vez[/] para ganhar [k]Tranquilidade[/] e [h]barreira[/]. Chegar ao máximo de Tranquilidade [h]Revive[/] aliados e dá [h]Graça Salvadora[/].
+#False Son	Falso Filho	O Falso Filho é um guerreiro de curta distância lento, mas firme. Com vida e defesa altíssimas, ele aguenta qualquer tempestade. Use a resistência dele para ficar no meio da briga e aproveitar suas habilidades lentas, porém mortais.	..e assim ele partiu, atraído por um chamado na escuridão.	..e assim ele desapareceu, um presente nunca aproveitado.	O Herdeiro Despedaçado
+Lunar Tampering	Adulteração Lunar	Cada Espinho Lunar não usado dá [u]+5% de velocidade de ataque[/] e [u]+2,5 de armadura[/]. Espinhos usados dão [u]+5% de velocidade de movimento[/] e [h]+2,5 de regeneração de vida[/].
+Club of the Forsaken	Clava dos Abandonados	Golpeia causando [d]450% de dano[/]. Segure os botões primário e secundário para carregar uma pancada de [d]1000% de dano[/].
+Lunar Spikes	Espinhos Lunares	[k]Ruína Lunar[/]. [k]Ágil[/]. Arremessa um Espinho Lunar causando [d]200% de dano[/]. Ganhe mais Espinhos Lunares com [k]Crescimento[/].
+Lunar Stakes	Estacas Lunares	[k]Ruína Lunar[/]. Dispara uma Estaca Lunar [d]perfurante[/] carregada de [k]raios[/] que causa [d]300% de dano[/]. Ganhe mais Estacas Lunares com [k]Crescimento[/]. Conta como [u]2[/] Espinhos Lunares.
+Step of the Brothers	Passo dos Irmãos	Avança uma curta distância, gerando uma explosão de [d]200% de dano[/] para cada inimigo atingido. [u]Dois usos[/].
+Meridian's Will	Vontade do Meridiano	[k]Atordoante[/]. Se [u]teletransporta[/] e explode causando [d]150% de dano[/] e [u]puxando[/] os inimigos. Triplica os benefícios da passiva por [u]4s[/]. [k]Crescimento[/] aumenta essa duração.
+Laser of the Father	Laser do Pai	[u]Carrega[/] um laser de acertos rápidos que causa [d]240% a 1400% de dano[/] por [u]4 segundos[/] e [u]recarrega os Espinhos Lunares[/]. A [u]duração[/] aumenta com [k]Crescimento[/].
+Laser Burst	Rajada de Laser	Dispara um laser perfurante que causa [d]1250% de dano[/] e recarrega [u]50%[/] dos Espinhos Lunares. As cargas aumentam com [k]Crescimento[/].
+#CHEF	CHEF	Um sobrevivente de alta classe, o CHEF é especialista apenas nos pratos e combos mais requintados. Como mestre da culinária, ele usa várias técnicas em conjunto para ganhar benefícios extras.	..e assim ele partiu, sem mudar em nada.	..e assim ele desapareceu, com a garantia vencida.	Adepto da Culinária
+CHEF's Kiss	Beijo do CHEF	Abater inimigos com 2 ou mais habilidades os cozinha e solta uma comida que [h]cura[/].
+Dice	Picar	[k]Rápido[/]. Arremessa um cutelo [d]perfurante[/] nos inimigos causando [d]200% de dano[/]. Segurar o ataque [d]dobra o dano na volta[/].
+Sear	Selar	[k]Incendiar[/]. Queima os inimigos próximos causando [d]600% de dano[/].
+Ice Box	Caixa de Gelo	[k]Gelo[/]. Lança cubos de gelo causando [d]3x150 de dano[/].
+Roll	Rolo	[k]Atordoante[/]. Carrega o rolo de massa para [u]disparar[/] para frente, causando [d]300% a 600% de dano[/].
+Oil Spill	Derramamento de Óleo	Gira para cima e despenca, explodindo com [k]óleo[/] e causando [d]200% de dano[/]. [k]Lance de novo[/] reativando a habilidade antes de pousar, até [d]4[/] vezes no total.
+Glaze	Glacear	Dispara bolotas de [k]óleo[/] em sequência rápida, causando [d]7x250 de dano[/].
+Yes, CHEF!	Sim, CHEF!	Solta uma explosão que causa [d]400% de dano[/], aplicando [k]Incendiar[/] ou [k]Gelo[/]. [u]Potencializa[/] a próxima Habilidade usada.
+Boosted Dice	Picar Potencializado	Arremessa cutelos em todas as direções, causando [d]400% de dano[/].
+Boosted Sear	Selar Potencializado	Queima os inimigos próximos e dispara três bolas de fogo que causam [d]700% de dano[/]. Bolotas de óleo em chamas deixam [k]poças de óleo[/] incendiadas no impacto.
+Boosted Ice Box	Caixa de Gelo Potencializada	[k]Congelante[/]. Lança 1 cubo de gelo grande causando [d]1500% de dano[/].
+Boosted Roll	Rolo Potencializado	[hp]Sangramento[/]. Dispara para frente girando talheres que causam [d]200% de dano[/] extra a todos os inimigos próximos.
+Boosted Oil Spill	Derramamento de Óleo Potencializado	Gira para cima e despenca, explodindo com [k]óleo[/] [u]ativado[/] e causando [d]200% de dano[/]. [k]Lance de novo[/] reativando a habilidade antes de pousar.
+#Operator	Operador	O Operador é um comandante de linha de frente evasivo. Usa drones para multiplicar sua força, aproveitando o caos da batalha nos momentos certos.	..e assim ele partiu, calculando seu próximo passo.	..e assim ele desapareceu, com seus planos inacabados.	Especialista Coagido
+Drone Tech	Técnico de Drones	Começa cada fase com [u]2[/] drones companheiros.
+H3-11 OCR Custom	H3-11 OCR Personalizada	[k]Rápido[/]. Dispara um tiro de pistola que causa [d]150% a 600% de dano[/] e [k]ricocheteia[/] ao abater. [u]Recupera carga com o tempo.[/]
+ADMIN-OVERRIDE	ADMIN-OVERRIDE	Comanda um drone a ativar a sua [d]habilidade Especial[/]. Guarda uma carga para cada drone que você controla.
+CMD-SWARM	CMD-SWARM	Entra no [u]modo de marcar alvos[/] para mandar seus drones colidirem com os inimigos causando [d]450%[/] de dano. Acertos Críticos também [k]incendeiam[/].
+Ascent Protocol	Protocolo de Ascensão	Manda um drone levar você para o alto para uma [u]queda controlada[/] até o chão. Pode ser [u]reativado[/] para saltar para outro drone.
+FIREWALL	FIREWALL	Manda um drone carregar um [u]escudo[/] que bloqueia dano. Solte para lançá-lo para frente causando [d]200% a 600% de dano[/].
+Ejection Core	Núcleo de Ejeção	Lança um drone que joga os inimigos para o alto causando [d]300% de dano[/]. Os inimigos ficam com [k]Nanoinseto[/] até tocarem o chão.
+Amp Core	Núcleo Amplificador	Lança um drone que carrega absorvendo dano. Após um curto tempo, explode causando [d]300% a 2000% de dano[/].
+Gunner Drone Mk 2	Drone Atirador Mk 2	Um drone atirador personalizado surge com você no início de cada fase. Se conserta sozinho quando é derrubado.
+Healing Drone Mk 2	Drone de Cura Mk 2	Um drone de cura personalizado surge com você no início de cada fase. Se conserta sozinho quando é derrubado.
+Transport Drone Mk 2	Drone de Transporte Mk 2	Um drone de transporte personalizado surge com você no início de cada fase. Se conserta sozinho quando é derrubado.
+#Drifter	Andarilha	A Andarilha é uma sobrevivente engenhosa que aproveita cada oportunidade enquanto junta Tralha para gastar em habilidades poderosas.	..e assim ela partiu, com tudo o que amava.	..e assim ela desapareceu, sufocada por uma obsessão maior.	Acumuladora Descontrolada
+Trash to Treasure	Do Lixo ao Tesouro	[k]Reciclar[/]. Ganha efeitos positivos acumuláveis ao carregar [u]Sucata de Item[/].
+Blunt Force	Força Bruta	Golpeia os inimigos causando [d]170% de dano[/]. O terceiro golpe causa [d]350%[/] de dano e [k]atordoa[/] os inimigos. Tem chance de soltar [k]Tralha[/].
+Cleanup	Faxina	Arremessa uma saraivada de entulho causando [d]4x100% de dano[/], além do [u]projétil aleatório[/] que está na sua bolsa. Pode consumir [k]2 de Tralha[/] para ignorar a recarga.
+Junk Cube	Cubo de Tralha	Bate no chão um Cubo de Tralha que causa [d]400% de dano[/]. Acertar o Cubo o lança, atingindo inimigos com [d]400% de dano[/] [k]até 3 vezes antes de explodir[/] causando [d]800%[/] de dano. Pode consumir [k]4 de Tralha[/] para ignorar a recarga.
+Repossess	Retomar	Salta para frente e ensaca um [d]monstro[/] ou [u]interativo[/]. Use de novo para arremessar o conteúdo da bolsa. Objetos capturados levam [k]Pancadas[/].
+Bludgeon	Pancada	Golpeia os inimigos com o objeto ensacado causando [d]280% de dano[/], que aumenta com a massa do objeto. Solta [k]Tralha[/] e danifica o objeto a cada golpe. Monstros se soltam após 3 golpes.
+Discard	Descartar	Arremessa o objeto da bolsa. [k]Atordoa[/] no impacto e causa [d]280% de dano[/], que aumenta com a massa do objeto. Solta [k]Tralha[/].
+Tornado Slam	Pancada Tornado	Gira para frente, golpeando os inimigos com [d]220% de dano[/] por golpe com chance de soltar [k]Tralha[/], e depois bate no chão causando [d]600%[/]. [u]Ricocheteia[/] em inimigos pesados. Cancele com a habilidade Primária ou pulando.
+Salvage	Salvar	Consome [k]8 de Tralha[/] para gerar [u]4 itens temporários[/].
+Tinker	Remendar	[k]Atordoante[/]. Consome [k]8 de Tralha[/] para lançar uma onda de choque que causa [d]100% de dano[/], aplica um [u]efeito negativo aleatório[/] e [u]remenda[/] um [k]item no chão[/] ou um [k]interativo que guarda itens[/]. [u]Os efeitos variam conforme o alvo.[/]
+#Enforcer	Executor	O Executor é um bastião de defesa e ataque, com seu escudo impenetrável e muito poder de fogo.	..e assim ele partiu, questionando o preço da paz.	..e assim ele desapareceu, deixando para trás só uma pilha de armadura.	Bravo Demais para Morrer
+Big Man	Grandalhão	[k]Massivo[/]. O Executor sofre [u]menos repulsão[/] e [d]causa 400% de dano[/] ao bater no chão em alta velocidade.
+Trenchbroom	Vassoura de Trincheira	[k]Traçante[/]. Dispara um balote causando [d]350% de dano[/]. Na [k]Postura Defensiva[/], dispara rapidamente um [u]cartucho perfurante[/] causando [d]6x70% de dano[/].
+Shrapnel Grenade	Granada de Estilhaços	Dispara uma granada em arco que causa [d]500% de dano[/]. Na [k]Postura Defensiva[/], dispara uma granada de fragmentação que causa [d]3x300% de dano[/].
+Trenchbroom - Defensive Stance	Vassoura de Trincheira / Postura Defensiva	[k]Traçante[/]. Dispara um balote causando [d]350% de dano[/]. Na [k]Postura Defensiva[/], dispara rapidamente um [u]cartucho perfurante[/] causando [d]6x70% de dano[/].
+Shrapnel Grenade - Defensive Stance	Granada de Estilhaços / Postura Defensiva	Dispara uma granada em arco que causa [d]500% de dano[/]. Na [k]Postura Defensiva[/], dispara uma granada de fragmentação que causa [d]3x300% de dano[/].
+Steel Protection	Proteção de Aço	Assume uma [k]Postura Defensiva[/]. Reative para sair do escudo, [d]empurrando[/], [k]atordoando[/] e [k]aparando[/] os inimigos com [d]300% de dano[/].
+Surge Protection	Proteção contra Surtos	Assume uma [k]Postura Defensiva[/] [k]Ampliada e com Tempo Limitado[/]. Ao terminar, [hp]gasta toda a vida extra[/] numa grande explosão de [d]250% de dano[/], que aumenta com [hp]escudo e barreira[/].
+Shield Tackle	Investida de Escudo	Assume uma [u]Postura Defensiva[/] e avança, empurrando os inimigos e causando [d]600% de dano por segundo[/]. [u]Segure[/] para gastar mais cargas e ir [d]mais longe[/].
+Ripcord	Cordão de Disparo	[u]Lança[/] uma granada de detonação remota. [u]Acione de novo[/] para criar uma [k]Explosão de Atração[/] de [d]300% de dano[/], [k]Provocando[/] os inimigos e [u]empurrando você para trás[/].
+Rally Point	Ponto de Encontro	Bate no chão causando [d]400% de dano[/] e coloca um [k]Sinalizador de Resistência[/] que dá [k]Barreira Temporária[/] ao abater e [u]teletransporta lacaios parados[/] para o seu lado.
+Crash Point	Ponto de Impacto	Salta bem alto e despenca causando [d]700% de dano[/].
+#Acolyte	Acólita	A Acólita é um redemoinho mortal de curta distância que realiza sacrifícios para liberar o Ceifador de Ânima ligado a ela. O equilíbrio será restaurado em Petrichor V.	..e assim ela partiu, desperta para um sonho de equilíbrio.	..e assim ela desapareceu, destruída por visões de pesadelo.	Retalhadora Fanática
+N'kuhana's Grace	Graça de N'kuhana	A Acólita [hp]não pode se curar[/]. Toda cura e [hp]40% do dano sofrido[/] viram [k]vida recuperável[/] e [d]velocidade de ataque[/].
+N'kuhana's Favor	Favor de N'kuhana	A Acólita [hp]não pode se curar[/]. Toda cura vira [d]velocidade de ataque[/].
+Blade Slice	Corte de Lâmina	[k]Rápido[/]. Golpeia causando [d]150% de dano[/]. Ative [u]Pular[/] ou [u]Correr[/] segurando o primário para dar um [k]golpe rápido[/] de [d]200% de dano[/], até [u]3[/] vezes.
+Bola Throw	Arremesso de Boleadeira	[k]Ágil[/]. [k]Atordoante[/]. Arremessa uma boleadeira que junta até [d]5[/] inimigos causando [d]200% de dano[/] e depois [k]Extrai[/] as almas deles até você.
+Soul Jar	Jarro de Almas	[u]Ágil[/]. Arremessa um jarro que causa [d]150% de dano[/] e [u]assombra[/] os inimigos. Inimigos [u]assombrados[/] sofrem [d]50% de dano por segundo[/] e soltam espectros teleguiados ao morrer.
+Blade Sling	Funda de Lâmina	[k]Ágil[/]. [k]Atordoante[/]. Arremessa uma glaive giratória que causa [d]200% de dano por segundo[/]. Reative para avançar até ela, causando [d]300% de dano[/].
+Javelin	Dardo	[k]Ágil[/]. [k]Atordoante[/]. Arremessa uma glaive perfurante que causa [d]400% de dano[/]. Explode em inimigos grandes e no terreno causando [d]400% de dano[/]. Reative para avançar causando [d]300% de dano[/].
+Blade Dash	Avanço de Lâmina	Avança até a sua lâmina, causando [d]300% de dano[/].
+Sacrifice	Sacrifício	[k]Rápido[/]. Causa [d]1000% de dano[/] e ganha 2 [d]Convicções[/]. Abates dão uma Convicção extra. Com [d]7[/] Convicções, invoca sua [k]Ladainha[/].
+Dark Summons	Invocação Sombria	[k]Atordoante[/]. Transforma-se no [d]Ceifador de Ânima[/]. Transformada, converte toda a [hp]vida perdida[/] em [h]vida recuperável[/].
+Anima Echo	Eco de Ânima	[k]Atordoante[/]. Invoca um [d]Eco da Acólita[/]. Durante a Ladainha, seus ataques corpo a corpo acertam uma vez a mais, e toda a [hp]vida perdida[/] vira [h]vida recuperável[/].
+#Heretic	Herege	O Herege é um personagem poderoso que só pode ser acessado por meios extraordinários.	..e assim eles partiram, amargamente vingados e profundamente perdidos.	..e assim eles desapareceram, duas histórias terminando como uma.	A Heterodoxia Ressurgida
+Nevermore	Nunca Mais	Grasna uma resposta solene.
+Hungering Gaze	Olhar Faminto	Dispara uma rajada de [u]fragmentos teleguiados[/] que detonam após um tempo, causando [d]120%[/] de dano base. Guarda até 12 cargas [s](+12 por acúmulo)[/] que recarregam após 2 segundos [s](+2 por acúmulo)[/].
+Slicing Maelstrom	Turbilhão Cortante	Carrega um projétil que causa [d]875% de dano por segundo[/] aos inimigos próximos e explode após [u]3[/] segundos causando [d]700% de dano[/] e [k]enraizando[/] os inimigos por [u]3[/] [s](+3 por acúmulo)[/] segundos. Recarrega após 5 [s](+5 por acúmulo)[/] segundos.
+Shadowfade	Desvanecer Sombrio	Desvanece, ficando [u]intangível[/] e ganhando [u]+30% de velocidade de movimento[/]. [h]Cura[/] [h]18,2% [s](+18,2% por acúmulo)[/] da vida máxima[/]. Dura 3 [s](+3 por acúmulo)[/] segundos.
+Ruin	Ruína	Causar dano adiciona um acúmulo de [k]Ruína[/] por 10 [s](+10 por acúmulo)[/] segundos. Ativar a habilidade [d]detona[/] todos os acúmulos de Ruína a qualquer distância, causando [d]300% de dano[/] mais [d]120% de dano por acúmulo de Ruína[/]. Recarrega após 8 [s](+8 por acúmulo)[/] segundos.
