@@ -56,7 +56,7 @@ window.QUEBRADAS = [
     como: ['Empilhe Vidro Moldado (2 a 4).', 'Pé de Cabra, Cristal de Foco, Carregador Reserva e Óculos aumentam ainda mais o golpe.', 'Itens de defesa que não dependem de vida (Tempos Difíceis, Opala) ajudam.'],
     itens: [['LunarDagger', 3], ['Crowbar', 4], ['NearbyDamageBonus', 3], ['SecondarySkillMagazine', 3], ['CritGlasses', 4], ['Bear', 4], ['OutOfCombatArmor', 2]],
     equip: 'CritOnUse',
-    nota: 'Combina com personagens de golpes fortes (Bandido, Atiradora de Trilho, Carregadora).'
+    nota: 'Combina com golpes fortes (Bandido, Atiradora de Trilho, Carregadora). Cuidado: desde a versão 1.0 o Vidro Moldado remove a proteção contra morte num golpe só.'
   },
   {
     id: 'fungo', nome: 'Fortaleza de Fungos', para: 'Engineer', foco: 'Imortal no Teletransportador',
@@ -84,5 +84,30 @@ window.QUEBRADAS = [
     equip: 'GoldGat',
     hab: { Primary: 'Auto-Nailgun', Secondary: 'Blast Canister', Utility: 'Transport Mode', Special: 'Power Mode' },
     nota: 'Relato de jogadores no fórum da Steam: 10 Polialaúdes + pregadeira "derretem" chefes.'
+  },
+  {
+    id: 'cura-mata', nome: 'Cura que Mata', para: null, foco: 'Cura vira dano',
+    resumo: 'A Opinião de N\'kuhana guarda toda cura que você recebe e, a cada 10% da vida máxima guardada, dispara uma caveira teleguiada (250% + 250% da energia guardada). Com Fungo Agitado curando sem parar e o Suporte de Rejuvenescimento dobrando a cura, as caveiras não param de sair, inclusive com a vida cheia.',
+    como: ['Opinião de N\'kuhana: cada cópia aumenta a energia e o dano das caveiras.', 'Empilhe Fungo Agitado e fique parado (ótimo no teleportador).', 'Suporte de Rejuvenescimento dobra a cura, ou seja, o dobro de caveiras.', 'Égide transforma a cura que passa da vida cheia em barreira.', 'Itens de vida máxima (Knurl Titânico) deixam cada caveira mais forte.'],
+    itens: [['NovaOnHeal', 3], ['Mushroom', 10], ['IncreaseHealing', 2], ['BarrierOnOverHeal', 2], ['Knurl', 3], ['Infusion', 2]],
+    equip: 'PassiveHealing',
+    nota: 'Brilha com o Engenheiro: as torres copiam os itens e fazem curas sobrepostas. Do Reddit (r/ror2): "2x Égide, 2x Opinião de N\'kuhana, 20 Fungos".'
+  },
+  {
+    id: 'critico-curador', nome: 'Crítico Curador', para: null, foco: '100% de crítico + cura',
+    resumo: 'Óculos até 100% de crítico: todo golpe é crítico. A Foice do Ceifeiro cura a cada crítico e os Instintos Predatórios dão velocidade de ataque a cada crítico, então você bate mais rápido e cura mais.',
+    como: ['Óculos do Fabricante de Lentes: 10% de crítico cada.', 'Foice do Ceifeiro e Instintos Predatórios já dão 5% de crítico cada (só na 1ª cópia), então ~9 Óculos fecham 100%.', 'Depois de 100%, Óculos a mais não ajudam: troque por dano (Pé de Cabra, Seringa).'],
+    itens: [['CritGlasses', 9], ['HealOnCrit', 4], ['AttackSpeedOnCrit', 3], ['Syringe', 4], ['Crowbar', 3]],
+    equip: 'CritOnUse',
+    nota: 'Funciona com qualquer um que ataque rápido. Do Reddit (r/ror2).'
+  },
+  {
+    id: 'carregadora-um-toque', nome: 'Carregadora Um Toque', para: 'Loader', foco: 'Matar chefe num golpe',
+    resumo: 'Manopla do Trovão + Pancada Trovejante (as duas habilidades alternativas) já batem muito forte. Com Vidro Moldado, Pé de Cabra e Cristal de Foco, um soco carregado apaga chefes.',
+    como: ['Escolha Manopla do Trovão e Pancada Trovejante.', 'Vidro Moldado dobra o dano base a cada cópia (e corta a vida pela metade).', 'Pé de Cabra e Cristal de Foco somam no golpe de perto.', 'Tempos Difíceis e Placa Repulsora para sobreviver.'],
+    itens: [['LunarDagger', 3], ['Crowbar', 6], ['NearbyDamageBonus', 4], ['Bear', 5], ['ArmorPlate', 5], ['Hoof', 2]],
+    equip: 'CritOnUse',
+    hab: { Primary: 'Knuckleboom', Secondary: 'Spiked Fist', Utility: 'Thunder Gauntlet', Special: 'Thunderslam' },
+    nota: 'O post antigo do Reddit diz que a proteção contra golpe único salvava quem usava Vidro Moldado. Desde a versão 1.0 o Vidro Moldado REMOVE essa proteção: qualquer golpe forte pode te matar.'
   }
 ];
