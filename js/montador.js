@@ -346,6 +346,7 @@
       ${l.map(q => `<div class="combo">
         <div class="combo-cab"><strong>${U.esc(q.nome)}</strong><button data-quebrada="${q.id}">Usar</button></div>
         <p class="meta">${q.para ? '⭐ Própria para ' + U.esc(st.s.pt.name) + ' · ' : ''}${U.esc(q.foco)}</p>
+        ${(() => { const r = (q.rendePouco || []).find(x => x.s === st.s.name); return r ? `<p class="pouco">👎 Rende pouco com ${U.esc(st.s.pt.name)}: ${U.esc(r.motivo)}</p>` : ''; })()}
         <div class="mini-itens">${q.itens.map(([id, n]) => miniItem(id, n)).join('')}${q.equip ? miniItem(q.equip, 0, true) : ''}</div>
       </div>`).join('')}
       <p class="meta"><a href="#/quebradas">Ver todas com explicação →</a></p></details>`;

@@ -251,6 +251,17 @@
   function fecharPainel() { const p = $('#painel'); p.classList.remove('aberto'); p.setAttribute('aria-hidden', 'true'); }
 
   /* ---------- Builds quebradas ---------- */
+  /* Sobreviventes que aproveitam pouco uma build geral (ou aviso de que serve para todos) */
+  function blocoRendePouco(q) {
+    if (q.para) return '';
+    if (q.rendePouco && q.rendePouco.length) {
+      return `<div class="rende-pouco"><h4>👎 Rende pouco com</h4><ul>${q.rendePouco.map(r => {
+        const s = D.survivors.find(x => x.name === r.s);
+        return `<li>${s ? img(s.img, s.pt.name, 'mini') : ''}<div><strong>${esc(s ? s.pt.name : r.s)}</strong><span>${esc(r.motivo)}</span></div></li>`;
+      }).join('')}</ul><p class="meta">Com esses, a build padrão do personagem costuma ser melhor e mais divertida.</p></div>`;
+    }
+    return q.livre ? `<p class="serve-todos">✅ ${esc(q.livre)}</p>` : '';
+  }
   function telaQuebradas() {
     const Q = window.QUEBRADAS || [];
     const IT = Object.fromEntries(D.items.map(x => [x.id, x])), EQ = Object.fromEntries(D.equipment.map(x => [x.id, x]));
@@ -264,6 +275,7 @@
         <p>${esc(q.resumo)}</p>
         <div class="mini-itens">${q.itens.map(([i, n]) => mini(IT[i], n)).join('')}${q.equip ? `<span class="sep">+</span>${mini(EQ[q.equip])}` : ''}</div>
         <details><summary>Como montar</summary><ol>${q.como.map(c => `<li>${esc(c)}</li>`).join('')}</ol>${q.nota ? `<p class="meta">💡 ${esc(q.nota)}</p>` : ''}</details>
+        ${blocoRendePouco(q)}
         <a class="btn-prim" href="${esc(window.Montador.linkPara(q))}">Abrir no montador →</a>
       </article>`;
     };

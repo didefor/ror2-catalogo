@@ -8,7 +8,8 @@ window.QUEBRADAS = [
     como: ['Pegue o equipamento Me Perdoe, Por Favor.', 'Junte Gesto dos Afogados (ativa sozinho) e Células de Combustível / Catalisador para a boneca quase nunca parar.', 'Empilhe itens de abate: Adaga Cerimonial, Gasolina, Fogo-Fátuo, Relíquia Gélida, Broche de Topázio (barreira) e Infusão (vida).', 'Brainstalks e outros itens que exigem abater elite NÃO ativam com a boneca.'],
     itens: [['AutoCastEquipment', 2], ['EquipmentMagazine', 3], ['Talisman', 2], ['Dagger', 3], ['IgniteOnKill', 4], ['ExplodeOnDeath', 3], ['Icicle', 1], ['BarrierOnKill', 4], ['Infusion', 2], ['Tooth', 3]],
     equip: 'DeathProjectile',
-    nota: 'Em fases avançadas as adagas se multiplicam tanto que podem travar PCs mais fracos. Antes a Expansão Crônica acumulava dano sem limite com a boneca; hoje ela tem teto (10 acúmulos +5 por cópia), então ajuda bem menos.'
+    nota: 'Em fases avançadas as adagas se multiplicam tanto que podem travar PCs mais fracos. Antes a Expansão Crônica acumulava dano sem limite com a boneca; hoje ela tem teto (10 acúmulos +5 por cópia), então ajuda bem menos.',
+    livre: 'Depende do equipamento e dos itens de abate, não das habilidades: rende igual com qualquer sobrevivente.'
   },
   {
     id: 'misseis', nome: 'Chuva de Mísseis', para: null, foco: 'Equipamento sem recarga',
@@ -16,7 +17,8 @@ window.QUEBRADAS = [
     como: ['Pegue o Lança-Mísseis Descartável.', 'Um I.C.B.M. de Bolso já triplica os mísseis; cópias extras só aumentam o dano.', 'Empilhe Gesto dos Afogados e Células de Combustível para a recarga ficar mínima.', 'Catalisador Vinculado à Alma reduz ainda mais a recarga a cada abate.'],
     itens: [['MoreMissile', 2], ['AutoCastEquipment', 3], ['EquipmentMagazine', 5], ['Talisman', 2], ['Missile', 3], ['EnergizedOnEquipmentUse', 2]],
     equip: 'CommandMissile',
-    nota: 'Gesto + equipamento certo é considerado um dos combos mais fortes do jogo.'
+    nota: 'Gesto + equipamento certo é considerado um dos combos mais fortes do jogo.',
+    livre: 'Os mísseis saem do equipamento sozinhos: funciona igual com qualquer sobrevivente.'
   },
   {
     id: 'camarao', nome: 'Camarão + Transcendência', para: null, foco: 'Mísseis em todo golpe',
@@ -24,7 +26,12 @@ window.QUEBRADAS = [
     como: ['Pegue Transcendência para ter escudo o tempo todo.', 'Camarão de Plasma: um míssil por acerto (o dano cresce por cópia).', 'I.C.B.M. de Bolso triplica os mísseis.', 'Velocidade de ataque = mais mísseis. Itens de escudo ajudam a sobreviver.'],
     itens: [['ShieldOnly', 1], ['MissileVoid', 4], ['MoreMissile', 1], ['Syringe', 6], ['PersonalShield', 4], ['AttackSpeedOnCrit', 1], ['CritGlasses', 3]],
     equip: 'CritOnUse',
-    nota: 'Lembre: Camarão corrompe todos os Mísseis AtG e curas quase não funcionam com Transcendência.'
+    nota: 'Lembre: Camarão corrompe todos os Mísseis AtG e curas quase não funcionam com Transcendência.',
+    rendePouco: [
+      { s: 'Railgunner', motivo: 'Dá poucos tiros. O Camarão solta um míssil por acerto, então quem acerta pouco solta poucos mísseis.' },
+      { s: 'REX', motivo: 'As habilidades dele gastam vida, e com a Transcendência quase toda a sua vida vira escudo. Fica arriscado e confuso.' },
+      { s: 'Loader', motivo: 'Socos lentos e de perto: poucos acertos por segundo e você fica no meio dos inimigos só com escudo.' }
+    ]
   },
   {
     id: 'capacitor', nome: 'Raio Real Automático', para: null, foco: 'Raios de 3000%',
@@ -32,7 +39,8 @@ window.QUEBRADAS = [
     como: ['Pegue o Capacitor Real.', 'Gesto dos Afogados faz ele disparar sozinho.', 'Células de Combustível e Catalisador para a recarga ficar mínima.', 'Corneta de Guerra dá velocidade de ataque a cada uso.'],
     itens: [['AutoCastEquipment', 3], ['EquipmentMagazine', 4], ['Talisman', 2], ['EnergizedOnEquipmentUse', 3]],
     equip: 'Lightning',
-    nota: 'Guias consideram o Capacitor o melhor par do Gesto dos Afogados.'
+    nota: 'Guias consideram o Capacitor o melhor par do Gesto dos Afogados.',
+    livre: 'O raio vem do equipamento: funciona igual com qualquer sobrevivente.'
   },
   {
     id: 'tonico', nome: 'Tônico Eterno', para: null, foco: 'Todos os atributos',
@@ -40,7 +48,8 @@ window.QUEBRADAS = [
     como: ['Pegue o Tônico de Espinélio.', 'Gesto dos Afogados + Células de Combustível até a recarga ficar menor que a duração (20s).', 'Sem recarga suficiente, cada vez que o efeito acaba existe chance de Aflição do Tônico.'],
     itens: [['AutoCastEquipment', 2], ['EquipmentMagazine', 5], ['Talisman', 2], ['Syringe', 3], ['Hoof', 2]],
     equip: 'Tonic',
-    nota: 'Arriscada no começo: se o efeito cair, as aflições se acumulam.'
+    nota: 'Arriscada no começo: se o efeito cair, as aflições se acumulam.',
+    livre: 'É só o equipamento ligado o tempo todo: funciona com qualquer sobrevivente.'
   },
   {
     id: 'sangue', nome: 'Rio de Sangue', para: null, foco: 'Sangramento e explosões',
@@ -48,7 +57,11 @@ window.QUEBRADAS = [
     como: ['Óculos do Fabricante de Lentes até perto de 100% de crítico.', 'Adagas Triplas até 100% de sangramento.', 'Estilhaça-Baço (amarelo do Senhor dos Imps) faz os sangrando explodirem.', 'Velocidade de ataque e Marca da Morte multiplicam o efeito.'],
     itens: [['CritGlasses', 10], ['BleedOnHit', 10], ['BleedOnHitAndExplode', 1], ['Syringe', 4], ['DeathMark', 1], ['HealOnCrit', 2]],
     equip: 'CritOnUse',
-    nota: 'Funciona com qualquer um, melhor com quem ataca rápido.'
+    nota: 'Funciona com qualquer um, melhor com quem ataca rápido.',
+    rendePouco: [
+      { s: 'Railgunner', motivo: 'O passivo dela troca chance de crítico por dano crítico, então o Estilhaça-Baço (sangra no crítico) quase nunca ativa.' },
+      { s: 'Loader', motivo: 'Bate devagar: poucas chances de sangrar por segundo.' }
+    ]
   },
   {
     id: 'vidro', nome: 'Canhão de Vidro', para: null, foco: 'Dano absurdo, vida mínima',
@@ -56,7 +69,12 @@ window.QUEBRADAS = [
     como: ['Empilhe Vidro Moldado (2 a 4).', 'Pé de Cabra, Cristal de Foco, Carregador Reserva e Óculos aumentam ainda mais o golpe.', 'Itens de defesa que não dependem de vida (Tempos Difíceis, Opala) ajudam.'],
     itens: [['LunarDagger', 3], ['Crowbar', 4], ['NearbyDamageBonus', 3], ['SecondarySkillMagazine', 3], ['CritGlasses', 4], ['Bear', 4], ['OutOfCombatArmor', 2]],
     equip: 'CritOnUse',
-    nota: 'Combina com golpes fortes (Bandido, Atiradora de Trilho, Carregadora). Cuidado: desde a versão 1.0 o Vidro Moldado remove a proteção contra morte num golpe só.'
+    nota: 'Combina com golpes fortes (Bandido, Atiradora de Trilho, Carregadora). Cuidado: desde a versão 1.0 o Vidro Moldado remove a proteção contra morte num golpe só.',
+    rendePouco: [
+      { s: 'Huntress', motivo: 'Já tem pouca vida e quase nenhuma defesa: com metade (ou um quarto) da vida morre de qualquer coisa.' },
+      { s: 'Artificer', motivo: 'Também tem pouca vida e fica parada para mirar: vira alvo fácil.' },
+      { s: 'Engineer', motivo: 'As torres copiam os itens, inclusive o Vidro Moldado, e passam a morrer com poucos tiros.' }
+    ]
   },
   {
     id: 'fungo', nome: 'Fortaleza de Fungos', para: 'Engineer', foco: 'Imortal no Teletransportador',
@@ -91,7 +109,12 @@ window.QUEBRADAS = [
     como: ['Opinião de N\'kuhana: cada cópia aumenta a energia e o dano das caveiras.', 'Empilhe Fungo Agitado e fique parado (ótimo no teleportador).', 'Suporte de Rejuvenescimento dobra a cura, ou seja, o dobro de caveiras.', 'Égide transforma a cura que passa da vida cheia em barreira.', 'Itens de vida máxima (Knurl Titânico) deixam cada caveira mais forte.'],
     itens: [['NovaOnHeal', 3], ['Mushroom', 10], ['IncreaseHealing', 2], ['BarrierOnOverHeal', 2], ['Knurl', 3], ['Infusion', 2]],
     equip: 'PassiveHealing',
-    nota: 'Brilha com o Engenheiro: as torres copiam os itens e fazem curas sobrepostas. Do Reddit (r/ror2): "2x Égide, 2x Opinião de N\'kuhana, 20 Fungos".'
+    nota: 'Brilha com o Engenheiro: as torres copiam os itens e fazem curas sobrepostas. Do Reddit (r/ror2): "2x Égide, 2x Opinião de N\'kuhana, 20 Fungos".',
+    rendePouco: [
+      { s: 'Mercenary', motivo: 'Joga se mexendo o tempo todo, e o Fungo Agitado só cura parado.' },
+      { s: 'Loader', motivo: 'Também vive em movimento (gancho e socos), então o Fungo quase não liga.' },
+      { s: 'Huntress', motivo: 'Joga correndo e tem pouca vida: cada caveira sai fraca, porque o dano depende da vida máxima.' }
+    ]
   },
   {
     id: 'critico-curador', nome: 'Crítico Curador', para: null, foco: '100% de crítico + cura',
@@ -99,7 +122,11 @@ window.QUEBRADAS = [
     como: ['Óculos do Fabricante de Lentes: 10% de crítico cada.', 'Foice do Ceifeiro e Instintos Predatórios já dão 5% de crítico cada (só na 1ª cópia), então ~9 Óculos fecham 100%.', 'Depois de 100%, Óculos a mais não ajudam: troque por dano (Pé de Cabra, Seringa).'],
     itens: [['CritGlasses', 9], ['HealOnCrit', 4], ['AttackSpeedOnCrit', 3], ['Syringe', 4], ['Crowbar', 3]],
     equip: 'CritOnUse',
-    nota: 'Funciona com qualquer um que ataque rápido. Do Reddit (r/ror2).'
+    nota: 'Funciona com qualquer um que ataque rápido. Do Reddit (r/ror2).',
+    rendePouco: [
+      { s: 'Railgunner', motivo: 'Chance de crítico vira dano crítico no passivo dela: a Foice e os Instintos quase não ativam.' },
+      { s: 'Loader', motivo: 'Bate devagar, então cura e velocidade por crítico rendem pouco. A padrão dela é melhor.' }
+    ]
   },
   {
     id: 'carregadora-um-toque', nome: 'Carregadora Um Toque', para: 'Loader', foco: 'Matar chefe num golpe',
@@ -116,7 +143,8 @@ window.QUEBRADAS = [
     como: ['Equipamento: Cafeinador Remoto. A máquina cai do céu (dano em área) e vende latinhas a $5 cada, até 12 vezes.', 'Pacote de Fogos de Artifício: 8 fogos por compra (+4 por cópia).', 'Pólipo de Lula: uma torre por compra.', 'Mísseis AtG e itens de proc ajudam os fogos a matar.', 'Fica melhor nas fases avançadas, quando sobra ouro para comprar várias latinhas.'],
     itens: [['Firework', 6], ['Squid', 4], ['Missile', 3], ['EquipmentMagazine', 2]],
     equip: 'VendingMachine',
-    nota: 'Também funciona com qualquer interativo (baús, barris, santuários). Do Reddit (r/riskofrain).'
+    nota: 'Também funciona com qualquer interativo (baús, barris, santuários). Do Reddit (r/riskofrain).',
+    livre: 'Tudo vem do equipamento e das compras: funciona com qualquer sobrevivente.'
   },
   {
     id: 'goobo', nome: 'Exército de Goobos', para: null, foco: 'Até 3 clones gigantes',
@@ -124,7 +152,8 @@ window.QUEBRADAS = [
     como: ['Equipamento: Goobo Jr.', 'Gesto dos Afogados para usar sozinho; com 5 Gestos o efeito fica praticamente permanente.', 'Células de Combustível e Catalisador para a recarga ficar ainda menor.', 'Os clones NÃO copiam seus itens: o forte deles é o próprio dano base.'],
     itens: [['AutoCastEquipment', 5], ['EquipmentMagazine', 3], ['Talisman', 2]],
     equip: 'GummyClone',
-    nota: 'Divertida com a Atiradora de Trilho: os clones acertam tiros pelo mapa inteiro. Do Reddit (r/riskofrain).'
+    nota: 'Divertida com a Atiradora de Trilho: os clones acertam tiros pelo mapa inteiro. Do Reddit (r/riskofrain).',
+    livre: 'Os clones usam as suas habilidades, então servem para qualquer um. Rende mais com quem tem ataque forte de longe.'
   },
   {
     id: 'multiplicadores', nome: 'Multiplicadores de Dano', para: null, foco: 'Bônus que se multiplicam',
@@ -132,7 +161,10 @@ window.QUEBRADAS = [
     como: ['Pegue vários itens de dano diferentes em vez de muitas cópias de um só.', 'Exemplo do Reddit: dois Relógios = 1,2 + 1,2 = 1,4x; um Relógio e uma Bala Perfurante = 1,2 × 1,2 = 1,44x.', 'Óculos até 100% de crítico dobram tudo de novo.', 'Relógio Delicado quebra se sua vida cair abaixo de 25%: jogue com cuidado.'],
     itens: [['Crowbar', 4], ['NearbyDamageBonus', 4], ['BossDamageBonus', 4], ['FragileDamageBonus', 5], ['DeathMark', 1], ['CritGlasses', 10]],
     equip: 'CritOnUse',
-    nota: 'Funciona com qualquer personagem. Do Reddit (r/riskofrain).'
+    nota: 'Funciona com qualquer personagem. Do Reddit (r/riskofrain).',
+    rendePouco: [
+      { s: 'Railgunner', motivo: 'Os Óculos viram dano crítico no passivo dela, não chance de crítico. Troque os Óculos por mais itens de dano diferentes.' }
+    ]
   },
   {
     id: 'carregadora-arame', nome: 'Carregadora em Chamas', para: 'Loader', foco: 'Dano por levar dano',
