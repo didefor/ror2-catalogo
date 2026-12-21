@@ -12,7 +12,7 @@
   const CURAS = ['Seed', 'HealOnCrit', 'Tooth', 'Medkit', 'Mushroom', 'HealWhileSafe', 'IncreaseHealing', 'TPHealingNova',
     'Plant', 'SiphonOnLowHealth', 'MushroomVoid', 'Stew'];
   const OURO = ['GoldOnHit', 'GoldOnHurt', 'BonusGoldPackOnKill', 'BarrageOnBoss', 'GoldenGoose', 'MultiShopCard', 'GoldGat', 'TreasureCache', 'FreeChest'];
-  const EQUIP_RUINS_AUTO = ['Meteor', 'Recycle', 'BurnNearby', 'BossHunter', 'HealAndRevive', 'FireBallDash', 'GoldGat', 'Gateway', 'CrippleWard', 'SpawnAltar'];
+  const EQUIP_RUINS_AUTO = ['Meteor', 'Recycle', 'BossHunter', 'HealAndRevive', 'FireBallDash', 'GoldGat', 'Gateway', 'CrippleWard', 'SpawnAltar'];
   const BOSS = ['Knurl', 'BeetleGland', 'TitanGoldDuringTP', 'SprintWisp', 'Pearl', 'ShinyPearl', 'NovaOnLowHealth', 'FireballsOnHit',
     'LightningStrikeOnHit', 'BleedOnHitAndExplode', 'SiphonOnLowHealth', 'RoboBallBuddy', 'ParentEgg', 'MinorConstructOnKill', 'MushShot', 'WispOnKill'];
   const VAZIO = 'Não dá para ter os dois: o item do Vazio corrompe (transforma) todas as cópias do item normal, inclusive as que você pegar depois.';

@@ -8,7 +8,7 @@ window.QUEBRADAS = [
     como: ['Pegue o equipamento Me Perdoe, Por Favor.', 'Junte Gesto dos Afogados (ativa sozinho) e Células de Combustível / Catalisador para a boneca quase nunca parar.', 'Empilhe itens de abate: Adaga Cerimonial, Gasolina, Fogo-Fátuo, Relíquia Gélida, Broche de Topázio (barreira) e Infusão (vida).', 'Brainstalks e outros itens que exigem abater elite NÃO ativam com a boneca.'],
     itens: [['AutoCastEquipment', 2], ['EquipmentMagazine', 3], ['Talisman', 2], ['Dagger', 3], ['IgniteOnKill', 4], ['ExplodeOnDeath', 3], ['Icicle', 1], ['BarrierOnKill', 4], ['Infusion', 2], ['Tooth', 3]],
     equip: 'DeathProjectile',
-    nota: 'Em fases avançadas as adagas se multiplicam tanto que podem travar PCs mais fracos.'
+    nota: 'Em fases avançadas as adagas se multiplicam tanto que podem travar PCs mais fracos. Antes a Expansão Crônica acumulava dano sem limite com a boneca; hoje ela tem teto (10 acúmulos +5 por cópia), então ajuda bem menos.'
   },
   {
     id: 'misseis', nome: 'Chuva de Mísseis', para: null, foco: 'Equipamento sem recarga',
@@ -109,5 +109,38 @@ window.QUEBRADAS = [
     equip: 'CritOnUse',
     hab: { Primary: 'Knuckleboom', Secondary: 'Spiked Fist', Utility: 'Thunder Gauntlet', Special: 'Thunderslam' },
     nota: 'O post antigo do Reddit diz que a proteção contra golpe único salvava quem usava Vidro Moldado. Desde a versão 1.0 o Vidro Moldado REMOVE essa proteção: qualquer golpe forte pode te matar.'
+  },
+  {
+    id: 'cafeinador', nome: 'Máquina de Refrigerante Explosiva', para: null, foco: 'Fogos e polvos a cada compra',
+    resumo: 'A máquina do Cafeinador Remoto conta como um interativo: cada latinha comprada dispara o Pacote de Fogos de Artifício e invoca uma Torre de Pólipo de Lula. Usando a máquina várias vezes você enche o mapa de fogos e polvos, e os Mísseis AtG somam ainda mais.',
+    como: ['Equipamento: Cafeinador Remoto. A máquina cai do céu (dano em área) e vende latinhas a $5 cada, até 12 vezes.', 'Pacote de Fogos de Artifício: 8 fogos por compra (+4 por cópia).', 'Pólipo de Lula: uma torre por compra.', 'Mísseis AtG e itens de proc ajudam os fogos a matar.', 'Fica melhor nas fases avançadas, quando sobra ouro para comprar várias latinhas.'],
+    itens: [['Firework', 6], ['Squid', 4], ['Missile', 3], ['EquipmentMagazine', 2]],
+    equip: 'VendingMachine',
+    nota: 'Também funciona com qualquer interativo (baús, barris, santuários). Do Reddit (r/riskofrain).'
+  },
+  {
+    id: 'goobo', nome: 'Exército de Goobos', para: null, foco: 'Até 3 clones gigantes',
+    resumo: 'O Goobo Jr. cria um clone de gosma seu com 300% do seu dano e da sua vida, por 30 segundos. Com Gesto dos Afogados ele é lançado sozinho, e você pode ter até 3 clones ao mesmo tempo. Eles chamam a atenção dos inimigos e usam suas habilidades.',
+    como: ['Equipamento: Goobo Jr.', 'Gesto dos Afogados para usar sozinho; com 5 Gestos o efeito fica praticamente permanente.', 'Células de Combustível e Catalisador para a recarga ficar ainda menor.', 'Os clones NÃO copiam seus itens: o forte deles é o próprio dano base.'],
+    itens: [['AutoCastEquipment', 5], ['EquipmentMagazine', 3], ['Talisman', 2]],
+    equip: 'GummyClone',
+    nota: 'Divertida com a Atiradora de Trilho: os clones acertam tiros pelo mapa inteiro. Do Reddit (r/riskofrain).'
+  },
+  {
+    id: 'multiplicadores', nome: 'Multiplicadores de Dano', para: null, foco: 'Bônus que se multiplicam',
+    resumo: 'Bônus de dano de ITENS DIFERENTES se multiplicam entre si; cópias do MESMO item só se somam. Por isso vale mais ter um pouco de cada: Pé de Cabra, Cristal de Foco, Balas Perfurantes, Relógio Delicado e Marca da Morte, com Óculos para crítico.',
+    como: ['Pegue vários itens de dano diferentes em vez de muitas cópias de um só.', 'Exemplo do Reddit: dois Relógios = 1,2 + 1,2 = 1,4x; um Relógio e uma Bala Perfurante = 1,2 × 1,2 = 1,44x.', 'Óculos até 100% de crítico dobram tudo de novo.', 'Relógio Delicado quebra se sua vida cair abaixo de 25%: jogue com cuidado.'],
+    itens: [['Crowbar', 4], ['NearbyDamageBonus', 4], ['BossDamageBonus', 4], ['FragileDamageBonus', 5], ['DeathMark', 1], ['CritGlasses', 10]],
+    equip: 'CritOnUse',
+    nota: 'Funciona com qualquer personagem. Do Reddit (r/riskofrain).'
+  },
+  {
+    id: 'carregadora-arame', nome: 'Carregadora em Chamas', para: 'Loader', foco: 'Dano por levar dano',
+    resumo: 'A Tintura do Fogo do Inferno queima você e os inimigos em volta. Cada vez que você leva dano (inclusive da queimadura), o Arame Farpado dispara nos inimigos próximos. Com Gesto dos Afogados a tintura fica sempre ativa, e a Carregadora aguenta bem por causa da barreira.',
+    como: ['Equipamento: Tintura do Fogo do Inferno.', 'Gesto dos Afogados e Células de Combustível para ela ficar ligada o tempo todo.', 'Arame Farpado: cada dano recebido vira dano em área.', 'Placa Repulsora, Plânula e Tempos Difíceis seguram o dano que você mesmo causa.'],
+    itens: [['Thorns', 5], ['AutoCastEquipment', 3], ['EquipmentMagazine', 3], ['ArmorPlate', 5], ['ParentEgg', 3], ['Bear', 4]],
+    equip: 'BurnNearby',
+    hab: { Primary: 'Knuckleboom', Secondary: 'Grapple Fist', Utility: 'Charged Gauntlet', Special: 'M551 Pylon' },
+    nota: 'Do Reddit (r/riskofrain).'
   }
 ];
