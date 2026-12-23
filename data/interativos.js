@@ -883,7 +883,7 @@ window.INTERATIVOS = {
 "cat": "mapa",
 "risco": "ok",
 "custo": "Chegar a tempo",
-"faz": "Abre de graça se você chegar antes de 10 minutos de partida. Dá um equipamento/item raro.",
+"faz": "Abre de graça se você chegar antes de 10 minutos de partida. Abrir ele pela primeira vez libera o Acumulador de Préons.",
 "cuidado": "Depois de 10 min ele trava para sempre.",
 "onde": "Rallypoint Delta.",
 "dlc": null,

@@ -1,5 +1,7 @@
 /* Desafios (como liberar personagens, habilidades, itens e skins), traduzidos da Wiki. */
 window.DESAFIOS = {
+  'REDACTED|[REDACTED]': 'Abra o Baú de Segurança Cronometrado em Rallypoint Delta (fase 3) antes do relógio da partida chegar a 10 minutos. Mais fácil numa Provação Prismática ou no Simulacrum.',
+  'REDACTED': 'Abra o Baú de Segurança Cronometrado em Rallypoint Delta (fase 3) antes do relógio da partida chegar a 10 minutos. Mais fácil numa Provação Prismática ou no Simulacrum.',
   '...Maybe One More.': 'Duplique o mesmo item 7 vezes seguidas numa Impressora 3D.',
   '...To Be Left Alone': 'Estabilize a Célula nos Campos do Vazio (Void Fields).',
   'Acolyte: Bloodbath': 'Como Acólita, mate 15 inimigos numa única transformação em Ceifador de Ânima.',
