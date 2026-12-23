@@ -58,7 +58,7 @@
 
   /* ---------- Navegação ---------- */
   const ABAS = [
-    ['montar', 'Montar Build'], ['quebradas', '🔥 Builds Quebradas'], ['sobreviventes', 'Sobreviventes'], ['itens', 'Itens'], ['equipamentos', 'Equipamentos'],
+    ['montar', 'Montar Build'], ['claude', '🤖 Builds do Claude'], ['quebradas', '🔥 Builds Quebradas'], ['sobreviventes', 'Sobreviventes'], ['itens', 'Itens'], ['equipamentos', 'Equipamentos'],
     ['artefatos', 'Artefatos'], ['totens', '🗿 Totens e Locais'], ['skins', 'Skins'], ['guia', 'Guia']
   ];
   function nav(ativa) {
@@ -77,7 +77,7 @@
     if (aba === 'montar') return window.Montador.render(app, id, query);
     if (aba === 'sobreviventes' && id) return telaSobrevivente(id);
     ({ sobreviventes: telaSobreviventes, itens: () => telaItens('itens', id), equipamentos: () => telaItens('equipamentos', id),
-       artefatos: telaArtefatos, skins: telaSkins, quebradas: telaQuebradas, totens: () => telaTotens(id), guia: telaGuia, busca: () => telaBusca(id) }[aba] || telaSobreviventes)();
+       artefatos: telaArtefatos, skins: telaSkins, quebradas: telaQuebradas, claude: () => telaClaude(id), totens: () => telaTotens(id), guia: telaGuia, busca: () => telaBusca(id) }[aba] || telaSobreviventes)();
   }
 
   /* ---------- Sobreviventes ---------- */
@@ -249,6 +249,43 @@
     $('#painel .fechar').focus();
   }
   function fecharPainel() { const p = $('#painel'); p.classList.remove('aberto'); p.setAttribute('aria-hidden', 'true'); }
+
+  /* ---------- Builds do Claude ---------- */
+  function telaClaude(alvo) {
+    const L = window.BUILDS_CLAUDE || [];
+    const IT = Object.fromEntries(D.items.map(x => [x.id, x])), EQ = Object.fromEntries(D.equipment.map(x => [x.id, x]));
+    const mini = (x, n) => x ? `<span class="mini-item" title="${esc(x.pt.name)}${n > 1 ? ' ×' + n : ''}" style="--c:${rar(x.rarity).cor}">${img(x.img, x.pt.name, 'mini')}${n > 1 ? `<b>${n}</b>` : ''}</span>` : '';
+    const ordem = ['Common', 'Uncommon', 'Legendary'];
+    const card = b => {
+      const s = D.survivors.find(x => x.name === b.s); if (!s) return '';
+      const grupos = ordem.map(r => {
+        const g = b.base.filter(([i]) => (IT[i] || {}).rarity === r); if (!g.length) return '';
+        const tot = g.reduce((a, [, n]) => a + n, 0);
+        return `<div class="bc-grupo"><span class="bc-rot" style="color:${rar(r).cor}">${esc(rar(r).apelido || rar(r).pt)} <small>${tot}</small></span><div class="mini-itens">${g.map(([i, n]) => mini(IT[i], n)).join('')}</div></div>`;
+      }).join('');
+      const eqLinha = id => { const e = EQ[id]; if (!e) return ''; return `<li>${img(e.img, e.pt.name, 'mini')}<div><strong>${esc(e.pt.name)}</strong>${e.unlock ? `<span>🔒 ${desafio(e.unlock)}</span>` : '<span>Já vem liberado.</span>'}</div></li>`; };
+      const link = window.Montador.linkPara({ para: b.s, itens: b.base.concat(b.extras.map(e => [e[0], e[1]])), equip: b.equip, hab: b.hab });
+      return `<article class="bc" id="bc-${slug(b.s)}">
+        <header>${img(s.img, s.pt.name, 'retrato')}<div><p class="meta">${esc(s.pt.name)} ${dlcBadge(s.dlc)}</p><h3>${esc(b.nome)}</h3></div>
+          <a class="btn-prim" href="${esc(link)}">Abrir no montador</a></header>
+        <p class="bc-ideia">${esc(b.ideia)}</p>
+        <div class="bc-cols">
+          <section><h4>Itens base</h4>${grupos}
+            <h4>Equipamento</h4><ul class="bc-lista">${eqLinha(b.equip)}</ul>
+            <p class="meta">Se não tiver: ${b.equipAlt.map(id => EQ[id] ? esc(EQ[id].pt.name) + (EQ[id].unlock ? ' 🔒' : '') : '').join(', ')}.</p></section>
+          <section><h4>Pegue se aparecer</h4><ul class="bc-lista">${b.extras.map(([i, n, m]) => { const x = IT[i]; return x ? `<li>${mini(x, n)}<div><strong>${esc(x.pt.name)}</strong><span>${esc(m)}</span></div></li>` : ''; }).join('')}</ul></section>
+        </div>
+        <p><b>Como jogar:</b> ${esc(b.jogar)}</p>
+        <p class="meta"><b>Prioridade:</b> ${esc(b.prioridade)}</p>
+      </article>`;
+    };
+    app.innerHTML = `
+      <section class="intro"><h1>🤖 Builds do Claude</h1><p>Uma build por sobrevivente, montada a partir das habilidades padrão (as que já vêm liberadas) e do que cada item faz. As quantidades imitam uma partida de verdade: muitos brancos, menos verdes e poucos vermelhos. Em "Pegue se aparecer" estão os itens raros que valem a pena se cair: Vazio, amarelo, consagrado, refeição, uma maldição leve e um lunar.</p></section>
+      <nav class="atalhos-surv">${L.map(b => { const s = D.survivors.find(x => x.name === b.s); return s ? `<a href="#/claude/${slug(b.s)}" data-pular-bc="${slug(b.s)}">${esc(s.pt.name)}</a>` : ''; }).join('')}</nav>
+      <div class="lista-bc">${L.map(card).join('')}</div>`;
+    $('.atalhos-surv').addEventListener('click', e => { const a = e.target.closest('[data-pular-bc]'); if (!a) return; e.preventDefault(); history.replaceState(null, '', '#/claude/' + a.dataset.pularBc); const el = document.getElementById('bc-' + a.dataset.pularBc); if (el) el.scrollIntoView({ behavior: 'smooth' }); });
+    if (alvo) { const el = document.getElementById('bc-' + alvo); if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 50); }
+  }
 
   /* ---------- Builds quebradas ---------- */
   /* Sobreviventes que aproveitam pouco uma build geral (ou aviso de que serve para todos) */

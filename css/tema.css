@@ -278,3 +278,26 @@ main { padding-top: var(--e5); }
 .rende-pouco li span { color: var(--fraco); }
 .rende-pouco .meta { margin: var(--e2) 0 0; font-size: .82rem; }
 .serve-todos { border-top: 1px dashed var(--borda); padding-top: var(--e2); font-size: .86rem; color: var(--fraco); }
+
+/* Builds do Claude */
+.lista-bc { display: grid; gap: var(--e4); }
+.bc { background: var(--fundo2); border: 1px solid var(--borda); border-left: 3px solid var(--ciano); border-radius: var(--raio); padding: var(--e4); scroll-margin-top: 200px; }
+.bc header { display: flex; align-items: center; gap: var(--e3); }
+.bc header .retrato { width: 56px; height: 56px; }
+.bc header h3 { margin: 0; font-size: 1.2rem; }
+.bc header .meta { margin: 0; }
+.bc header .btn-prim { margin-left: auto; text-decoration: none; }
+.bc-ideia { margin: var(--e3) 0; }
+.bc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e5); }
+.bc h4 { margin: var(--e3) 0 var(--e2); font-size: .95rem; color: var(--fraco); font-weight: 600; }
+.bc-grupo { display: flex; gap: var(--e2); align-items: flex-start; margin-bottom: var(--e2); }
+.bc-rot { flex: none; width: 96px; font-family: var(--f-ui); font-weight: 600; font-size: .85rem; padding-top: 8px; }
+.bc-rot small { color: var(--fraco); }
+.bc-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e2); }
+.bc-lista li { display: flex; gap: var(--e2); align-items: flex-start; font-size: .88rem; }
+.bc-lista li > .mini, .bc-lista li > .mini-item { flex: none; }
+.bc-lista li img.mini { width: 36px; height: 36px; border-radius: var(--raio); background: var(--fundo3); }
+.bc-lista strong { display: block; font-family: var(--f-ui); font-weight: 600; }
+.bc-lista span { color: var(--fraco); }
+@media (max-width: 900px) { .bc-cols { grid-template-columns: 1fr; gap: 0; } .bc header { flex-wrap: wrap; } .bc header .btn-prim { margin-left: 0; } }
+.atalhos-surv a { text-decoration: none; }
