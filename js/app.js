@@ -444,10 +444,9 @@
   window.UI = { abrirItem, fecharPainel: () => $('#painel .fechar').click(), painelAberto: () => $('#painel').classList.contains('aberto'), esc, slug, semAcento, semTags, rico, rar, nomeRar, agrupado, dlcBadge, avisoDLC, img };
   let ultimaRota = '';
   window.addEventListener('hashchange', () => {
-    /* o montador atualiza a URL sozinho; só redesenha quando muda a tela */
-    const r = location.hash.split('?')[0];
-    if (r === ultimaRota && r.startsWith('#/montar/')) return;
-    ultimaRota = r; rota();
+    /* o montador atualiza a URL com replaceState (não dispara este evento);
+       então qualquer hashchange aqui veio de fora (link colado, voltar) e redesenha */
+    ultimaRota = location.hash.split('?')[0]; rota();
   });
   ultimaRota = location.hash.split('?')[0];
   rota();
